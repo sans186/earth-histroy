@@ -81,7 +81,7 @@ if (!KEYS.length) {
  * explicitly, and (c) requiring a source for every record so an unsourced claim
  * cannot pass silently.
  */
-const PROMPT = `你是历史数据编辑，正在为"寰宇纪年"网站填写政体的社会与政治概况。
+const PROMPT = `你是历史数据编辑，正在为"经纬时空"网站填写政体的社会与政治概况。
 
 【第一条：只能用给定的维基摘要作答】
 用户消息里会给出一段中文维基百科摘要（可能附英文摘要）。你的答案必须以这段材料为依据。

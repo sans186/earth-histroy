@@ -2,7 +2,7 @@ import type { Locale } from '@/types';
 
 const MESSAGES = {
   zh: {
-    'app.name': '寰宇纪年',
+    'app.name': '经纬时空',
     'app.tagline': 'Atlas of Human History',
     'nav.explore': '探索',
     'nav.atlas': '对比',
@@ -558,7 +558,7 @@ const MESSAGES = {
   },
   en: {
     'app.name': 'Atlas of Human History',
-    'app.tagline': '寰宇纪年',
+    'app.tagline': '经纬时空',
     'nav.explore': 'Explore',
     'nav.atlas': 'Compare',
     'nav.about': 'About',

@@ -8,7 +8,7 @@ const ui = useUiStore();
 const COPY = {
   zh: {
     title: '关于',
-    kicker: '寰宇纪年 · Atlas of Human History',
+    kicker: '经纬时空 · Atlas of Human History',
     intro:
       '一张可缩放的历史时间地图：把事件、政区、人物与战争叠在同一条时间轴上。项目由个人独立开发并开源，不承诺权威性与持续维护；如果它对你有用，在仓库留一个 star 就足够了。',
     repo: '查看源码仓库',

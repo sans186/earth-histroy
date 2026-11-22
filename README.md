@@ -1,4 +1,4 @@
-# 寰宇纪年 · Earth Historical Timeline
+# 经纬时空 · Earth Historical Timeline
 
 **把 18,000 条历史事件、96 场战争、418 位人物，钉在一颗能按年份拖动的 3D 地球上。**
 

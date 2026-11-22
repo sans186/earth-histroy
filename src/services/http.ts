@@ -96,7 +96,7 @@ export function failureHistory(limit = 20): FailureRecord[] {
  */
 export function diagnosticSnapshot(extra: Record<string, unknown> = {}) {
   return {
-    app: 'Earth / 寰宇纪年',
+    app: 'Earth / 经纬时空',
     at: new Date().toISOString(),
     path: location.pathname,
     userAgent: navigator.userAgent,
