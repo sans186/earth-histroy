@@ -280,6 +280,8 @@ class GlobeEngine {
   private eventIndex: TimelineEvent[] = [];
   /** True between camera `moveStart` and `moveEnd`, i.e. during a drag or zoom. */
   private interacting = false;
+  /** True while the primary pointer button is down on the canvas. */
+  private dragging = false;
   /**
    * Last pointer position over the canvas.
    *
@@ -687,9 +689,9 @@ class GlobeEngine {
     let queued = false;
     const move = new Cesium.ScreenSpaceEventHandler(canvas);
     move.setInputAction((movement: Cesium.ScreenSpaceEventHandler.MotionEvent) => {
-      // No hover work while the camera moves: a pick is an extra full render of
-      // a scene that is already being redrawn every frame.
-      if (this.interacting) return;
+      // No hover work while the camera is being dragged: a pick is an extra
+      // full render of a scene that is already being redrawn every frame.
+      if (this.dragging) return;
       // Kept for the forced re-picks a rebuild or a finished gesture needs.
       this.hoverPosition = Cesium.Cartesian2.clone(movement.endPosition);
       if (queued) return;
@@ -705,15 +707,41 @@ class GlobeEngine {
     this.handlers.push(move);
 
     /*
+     * Drag state for the hover gate.
+     *
+     * Camera moveStart/moveEnd is not a reliable "the reader is dragging"
+     * signal: Cesium raises it from the render loop whenever the camera
+     * differs from the previous frame, and changing resolutionScale itself
+     * produces such frames, so the flag could latch on and mute every hover.
+     * Pointer events follow the actual gesture instead.
+     */
+    const onDown = (event: PointerEvent) => {
+      if (event.button === 0) this.dragging = true;
+    };
+    const releaseDrag = () => {
+      if (!this.dragging) return;
+      this.dragging = false;
+      this.scheduleHoverRefresh();
+    };
+    /*
      * A stored position must not outlive the pointer being on the canvas:
      * otherwise a year change made from the toolbar would light up whichever
      * polity happens to sit under a position nobody is pointing at.
      */
     const onLeave = () => {
       this.hoverPosition = null;
+      releaseDrag();
     };
+    canvas.addEventListener('pointerdown', onDown);
+    canvas.addEventListener('pointerup', releaseDrag);
+    canvas.addEventListener('pointercancel', releaseDrag);
     canvas.addEventListener('pointerleave', onLeave);
-    this.canvasCleanup = () => canvas.removeEventListener('pointerleave', onLeave);
+    this.canvasCleanup = () => {
+      canvas.removeEventListener('pointerdown', onDown);
+      canvas.removeEventListener('pointerup', releaseDrag);
+      canvas.removeEventListener('pointercancel', releaseDrag);
+      canvas.removeEventListener('pointerleave', onLeave);
+    };
   }
 
   private eventFromPick(pick: PickResult | undefined): TimelineEvent | null {
@@ -800,7 +828,7 @@ class GlobeEngine {
     const viewer = this.viewer;
     if (!viewer) return;
     // A frame queued by requestAnimationFrame can land after the drag began.
-    if (this.interacting) return;
+    if (this.dragging) return;
 
     if (!force) {
       /*
