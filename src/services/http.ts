@@ -195,7 +195,9 @@ export interface RequestOptions {
   /**
    * A 404 is a legitimate answer (a year with no shipped file, a person with
    * no profile). It is thrown as a DataFetchError for the caller to handle but
-   * is neither retried nor reported as a failure.
+   * is neither retried nor reported as a failure. A host that rewrites unknown
+   * paths to `index.html` answers `200 text/html` instead; that is recognised as
+   * the same answer, so a release does not depend on the host returning 404.
    */
   allowMissing?: boolean;
 }
@@ -214,6 +216,40 @@ function retryable(record: FailureRecord): boolean {
   if (record.kind !== 'http') return true;
   const status = record.status ?? 0;
   return status === 408 || status === 429 || status >= 500;
+}
+
+/**
+ * The SPA fallback page a static host returns for a path that has no file.
+ *
+ * `allowMissing` exists for requests whose 404 is a legitimate answer. On a host
+ * that rewrites unknown paths to `index.html` — vite preview, Cloudflare Pages,
+ * any single-page-app deployment — a missing file never yields that 404: the
+ * answer is `200 text/html` and parsing it fails. Treating that parse failure as
+ * a request fault retried a file that will never exist and then reported it to
+ * the banner, which is how a complete dataset came to look broken at the end of
+ * the timeline.
+ *
+ * The content type is what separates the two cases: `application/json` that does
+ * not parse is corrupt data and must stay an incident, while `text/html` at 200
+ * says the response is a page, not the file that was asked for — the same fact a
+ * 404 would have carried.
+ */
+function isFallbackPage(contentType: string | null): boolean {
+  return (contentType ?? '').toLowerCase().includes('text/html');
+}
+
+/**
+ * Reshape a fallback page as the 404 it stands for.
+ *
+ * Every `allowMissing` caller already encodes "404 means not shipped": data.ts
+ * caches the miss so the year is not re-requested on each tick, and the LOD
+ * loader falls back to the full century file. Keeping the honest 200 here would
+ * have made the one missing case take a second, unreachable path through all of
+ * them, so the record is normalised and the original exchange is kept in the
+ * message for diagnostics. Nothing reports this record as a failure.
+ */
+function asExpectedMiss(record: FailureRecord): FailureRecord {
+  return { ...record, kind: 'http', status: 404, message: 'not shipped (200 text/html fallback)' };
 }
 
 /**
@@ -269,6 +305,7 @@ export async function fetchJson<T>(url: string, options: RequestOptions = {}): P
     let data: T | undefined;
     let record: FailureRecord | null = null;
     let retryAfter: string | null = null;
+    let contentType: string | null = null;
 
     try {
       try {
@@ -276,6 +313,7 @@ export async function fetchJson<T>(url: string, options: RequestOptions = {}): P
         acquired = true;
         const res = await fetch(url, { signal: controller.signal });
         retryAfter = res.headers.get('retry-after');
+        contentType = res.headers.get('content-type');
         if (!res.ok) {
           record = makeRecord(url, 'http', res.status, attempt, `HTTP ${res.status}`);
         } else {
@@ -340,12 +378,19 @@ export async function fetchJson<T>(url: string, options: RequestOptions = {}): P
     if (!record) record = makeRecord(url, 'network', null, attempt, 'empty response');
     last = record;
 
-    const expectedMissing =
-      options.allowMissing === true && record.kind === 'http' && record.status === 404;
-    if (expectedMissing) {
-      // A definitive 404 clears any earlier transient failure for this URL.
+    let missing: FailureRecord | null = null;
+    if (options.allowMissing === true) {
+      if (record.kind === 'http' && record.status === 404) missing = record;
+      else if (record.kind === 'parse' && isFallbackPage(contentType)) {
+        missing = asExpectedMiss(record);
+      }
+    }
+    if (missing) {
+      // A definitive "not shipped" answer clears any earlier transient failure
+      // for this URL and is never reported: it is a fact about the dataset, not
+      // an incident, and retrying it could only ever fetch the same page again.
       clearFailure(url);
-      throw new DataFetchError(record);
+      throw new DataFetchError(missing);
     }
 
     if (attempt === maxAttempts || !retryable(record)) {

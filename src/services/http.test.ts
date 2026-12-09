@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { NETWORK } from '@/config';
+import { NETWORK, YEAR_MAX, YEAR_MIN, YEAR_WINDOW } from '@/config';
+import { clearEventCache, loadEventWindow } from '@/services/data';
 import {
   DataFetchError,
   currentFailures,
@@ -16,6 +17,17 @@ function jsonResponse(
   return new Response(body === null ? null : JSON.stringify(body), {
     status: init.status ?? 200,
     headers: { 'content-type': 'application/json', ...init.headers },
+  });
+}
+
+/**
+ * What vite preview and Cloudflare Pages answer for a path with no file: the
+ * app shell with a 200, instead of a 404.
+ */
+function fallbackPageResponse(): Response {
+  return new Response('<!doctype html><html><body><div id="app"></div></body></html>', {
+    status: 200,
+    headers: { 'content-type': 'text/html; charset=utf-8' },
   });
 }
 
@@ -183,6 +195,42 @@ describe('fetchJson', () => {
     expect(currentFailures()).toEqual([]);
   });
 
+  it('treats a 200 text/html fallback as a missing file when a miss is allowed', async () => {
+    const fetchMock = vi.fn(async () => fallbackPageResponse());
+    vi.stubGlobal('fetch', fetchMock);
+
+    const error = await fetchJson('/events/2027.json', { allowMissing: true }).catch((e) => e);
+    expect(error).toBeInstanceOf(DataFetchError);
+    // The rest of the codebase handles a miss by status, so the fallback page is
+    // reported in the same shape a real 404 arrives in.
+    expect((error as DataFetchError).record).toMatchObject({ kind: 'http', status: 404 });
+    // A page will never turn into JSON: retrying it only delays the timeline.
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect(currentFailures()).toEqual([]);
+  });
+
+  it('still retries and reports a 200 text/html fallback for a strict caller', async () => {
+    vi.useFakeTimers();
+    vi.spyOn(Math, 'random').mockReturnValue(0.5);
+
+    const fetchMock = vi.fn(async () => fallbackPageResponse());
+    vi.stubGlobal('fetch', fetchMock);
+
+    const pending = fetchJson('/search-index.json', { retries: 1 }).catch((e) => e);
+    await vi.advanceTimersByTimeAsync(NETWORK.backoffBaseMs);
+
+    const error = await pending;
+    // A caller that asked for a required file must still hear about a page that
+    // is not the file: the missing-file rule is scoped to allowMissing.
+    expect((error as DataFetchError).record).toMatchObject({
+      kind: 'parse',
+      status: 200,
+      attempts: 2,
+    });
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+    expect(currentFailures()).toHaveLength(1);
+  });
+
   it('fetchOptionalJson degrades to the fallback but reports the failure', async () => {
     vi.useFakeTimers();
     vi.spyOn(Math, 'random').mockReturnValue(0.5);
@@ -236,5 +284,47 @@ describe('fetchJson', () => {
     // Drain the fake clock so the abandoned waits release their slots and no
     // later test inherits a saturated semaphore.
     await vi.advanceTimersByTimeAsync(NETWORK.timeoutMs + 1);
+  });
+});
+
+describe('loadEventWindow', () => {
+  /**
+   * The file URLs one window asks for, in year order.
+   *
+   * The request layer is left real: this is the only way to assert the set of
+   * URLs the loader actually issues, which is what the regression was about.
+   */
+  async function requestedYears(year: number): Promise<number[]> {
+    const urls: string[] = [];
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async (url: string) => {
+        urls.push(String(url));
+        return jsonResponse({ events: [] });
+      }),
+    );
+    clearEventCache();
+    await loadEventWindow(year, 'zh');
+    return urls
+      .map((url) => Number(url.replace(/^.*\/([^/]+)\.json$/, '$1')))
+      .sort((a, b) => a - b);
+  }
+
+  it('stops the window at YEAR_MAX instead of requesting unshipped years', async () => {
+    const years = await requestedYears(YEAR_MAX);
+
+    // The old loop asked for YEAR_MAX + 1 .. YEAR_MAX + YEAR_WINDOW, which no
+    // host can answer with JSON; that is what the banner was reporting.
+    expect(years).toEqual(
+      Array.from({ length: YEAR_WINDOW + 1 }, (_, i) => YEAR_MAX - YEAR_WINDOW + i),
+    );
+    expect(Math.max(...years)).toBe(YEAR_MAX);
+  });
+
+  it('starts the window at YEAR_MIN as well', async () => {
+    const years = await requestedYears(YEAR_MIN);
+
+    expect(years[0]).toBe(YEAR_MIN);
+    expect(years).toHaveLength(YEAR_WINDOW + 1);
   });
 });

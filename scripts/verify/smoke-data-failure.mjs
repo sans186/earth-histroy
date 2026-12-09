@@ -11,6 +11,11 @@
  *            the shared error banner with both failing resources, while the
  *            rest of the interface still renders.
  *   pass 2 — everything answers 200. The banner must NOT appear.
+ *   pass 3 — a deep link to the last shipped year (the end of the timeline),
+ *            served the same way. The year window around 2026 used to ask for
+ *            2027..2031; this server answers unknown paths with index.html, so
+ *            those parsed as HTML and raised the banner. The window now stops at
+ *            the last shipped year, so no banner and no failure hint.
  *
  * Needs a Chromium-based browser. Set EDGE_PATH / CHROME_PATH to override the
  * auto-detected path. The browser is only used with --dump-dom; no automation
@@ -140,6 +145,16 @@ async function main() {
     const healthy = await domOf('http://127.0.0.1:4174/', browser, 'healthy');
     results.push(['正常加载时不误报', !healthy.includes(BANNER)]);
     results.push(['正常加载时应用可渲染', healthy.includes('本年条目')]);
+
+    // The regression: the window around the last shipped year used to reach past
+    // YEAR_MAX. This server has no such files and falls back to index.html, and
+    // the resulting parse failure surfaced as "N items could not be loaded" over
+    // a complete dataset. `?year=2026` puts the cursor where it broke.
+    const edge = await domOf('http://127.0.0.1:4174/?year=2026', browser, 'edge');
+    const atLastYear = /class="folio cap">[^<]*2026/.test(edge);
+    results.push(['末端年份不出现错误横幅', !edge.includes(BANNER)]);
+    results.push(['末端年份不出现「数据未能载入」提示', !edge.includes('数据未能载入')]);
+    results.push(['深链已把时间轴移到 2026', atLastYear]);
   } finally {
     server.close();
   }

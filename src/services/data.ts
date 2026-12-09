@@ -7,6 +7,8 @@ import {
   PEOPLE_BASE,
   PEOPLE_COORDS,
   POLITIES_BASE,
+  YEAR_MAX,
+  YEAR_MIN,
   YEAR_WINDOW,
   resolveCategory,
 } from '@/config';
@@ -213,8 +215,27 @@ export async function loadEventWindow(
   window = YEAR_WINDOW,
   signal?: AbortSignal,
 ): Promise<WindowResult> {
+  /*
+   * Clamp the window to the years that can actually ship.
+   *
+   * A cursor near either end of the scale used to ask for years beyond the
+   * dataset. Those paths have no file, and on a static host that answers unknown
+   * paths with the single-page-app fallback (vite preview, Cloudflare Pages) the
+   * answer is 200 text/html rather than 404 — so the parse failed, the request
+   * layer treated it as retryable, and the banner blamed the reader's data for
+   * files that were never supposed to be requested. Inside [YEAR_MIN, YEAR_MAX]
+   * the dataset has no holes, so clamping only removes impossible asks; the
+   * caller still gets every year the cursor could legitimately cover.
+   */
+  const cursor = Math.min(YEAR_MAX, Math.max(YEAR_MIN, year));
   const years: number[] = [];
-  for (let y = year - window; y <= year + window; y += 1) years.push(y);
+  for (
+    let y = Math.max(YEAR_MIN, cursor - window);
+    y <= Math.min(YEAR_MAX, cursor + window);
+    y += 1
+  ) {
+    years.push(y);
+  }
 
   const settled = await Promise.allSettled(
     years.map(async (y) => ({ y, file: await fetchYearFile(y, locale, signal) })),
