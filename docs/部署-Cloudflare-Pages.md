@@ -64,6 +64,21 @@ npm run deploy:cf                 # 正式上传
 
 首次部署会自动创建项目并给出 `https://earth-histroy.pages.dev` 一类的访问地址。之后每次执行都是一次新部署，可在控制台 Rollback 一键回退。
 
+## 自动部署（GitHub Actions）
+
+`.github/workflows/ci.yml` 会在每次推送到 `main` 时按顺序跑 typecheck → test → validate:data → build → 部署；任何一步失败都不会上传，线上保持上一个可用版本。在 Actions 页面对该 workflow 点 Run workflow（`workflow_dispatch`）也能手动触发一次。PR 只跑校验，不部署。
+
+需要先在仓库 Settings → Secrets and variables → Actions 配置两个 Secret：
+
+| Secret | 取值 |
+|---|---|
+| `CLOUDFLARE_API_TOKEN` | Cloudflare 控制台 → My Profile → API Tokens，模板选 Edit Cloudflare Workers，或自定义并授予 Account 的 Cloudflare Pages: Edit |
+| `CLOUDFLARE_ACCOUNT_ID` | 控制台任一站点概览页右下角，或 `npx wrangler whoami` |
+
+两个 Secret 都没配时，workflow 会在部署前打印一条 warning 并跳过部署，不会让每次 push 都变红。配好后不需要改 workflow。
+
+构建阶段带 `EARTH_GZIP=0`（写在 workflow 顶层 env），产物与手动部署时一致，不含 `.gz`。Pages 免费档每月 500 次部署，这个 workflow 只在 main 推送或手动触发时跑，日常 PR 不会消耗配额。
+
 ## 响应头与路由
 
 - `public/_headers` 会被 Vite 原样复制进 `dist/`，Pages 解析后对静态资源生效：全局 COOP 与 nosniff、`/assets/*` 一年 immutable、`/cesium/*` 30 天、`*.json` 7 天。JSON 规则里的 `! Cache-Control` 用于清除前面规则叠加产生的冲突值。
