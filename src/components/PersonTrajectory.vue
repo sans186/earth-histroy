@@ -25,7 +25,7 @@ const allPeople = computed<PersonProfile[]>(() => {
   return p ? [p, ...compare.value] : [];
 });
 
-const axisMode = ref<'auto' | 'year' | 'age'>('auto');
+const axisMode = ref<'year' | 'age'>('year');
 
 /** Same three colours the main-map trail uses, per person. */
 const COLORS = ['var(--rust)', 'var(--indigo)', 'var(--teal)'] as const;
@@ -249,6 +249,131 @@ function focusPoint(point: PersonPoint) {
   else void map2d.flyTo(lon, lat, 5);
 }
 
+/* ── Sheet height ───────────────────────────────────────────────────────── */
+
+/**
+ * The drawer is docked over the stage, so its height is a viewport fact and
+ * not a stage one: the same drag range works on the 2D map and the globe.
+ */
+const HEIGHT_KEY = 'earth.trailHeight';
+const MIN_SHEET_H = 280;
+const DEFAULT_MAX_H = 460;
+const RESIZE_STEP = 24;
+const RESIZE_STEP_LARGE = 72;
+/** `--foot-h`: the footer the sheet sits above. */
+const FOOT_H = 78;
+
+function viewportMaxSheetHeight(): number {
+  // Leave the map's top edge and the footer visible whatever the viewport is.
+  return Math.max(MIN_SHEET_H, window.innerHeight - FOOT_H - 12);
+}
+
+function defaultSheetHeight(): number {
+  // Two lives with a few lanes need roughly 380px of plot; this opens wide
+  // enough for the common comparison and still leaves the map legible.
+  return Math.round(Math.min(DEFAULT_MAX_H, Math.max(MIN_SHEET_H, window.innerHeight * 0.42)));
+}
+
+const viewportMax = ref(viewportMaxSheetHeight());
+
+function clampSheetHeight(value: number): number {
+  return Math.round(Math.min(viewportMax.value, Math.max(MIN_SHEET_H, value)));
+}
+
+function storedSheetHeight(): number | null {
+  try {
+    const raw = localStorage.getItem(HEIGHT_KEY);
+    if (raw === null) return null;
+    const value = Number(raw);
+    return Number.isFinite(value) ? value : null;
+  } catch {
+    return null;
+  }
+}
+
+const sheetHeight = ref(clampSheetHeight(storedSheetHeight() ?? defaultSheetHeight()));
+const sheetStyle = computed(() => ({ height: `${sheetHeight.value}px` }));
+const dragging = ref(false);
+let dragStartY = 0;
+let dragStartH = 0;
+
+function persistSheetHeight() {
+  try {
+    localStorage.setItem(HEIGHT_KEY, String(sheetHeight.value));
+  } catch {
+    /* storage unavailable */
+  }
+}
+
+function resetSheetHeight() {
+  sheetHeight.value = defaultSheetHeight();
+  persistSheetHeight();
+}
+
+function onResizeStart(event: PointerEvent) {
+  if (event.pointerType === 'mouse' && event.button !== 0) return;
+  const handle = event.currentTarget as HTMLElement | null;
+  // A card anchored to the old height would point at the wrong row.
+  unpin();
+  dragging.value = true;
+  dragStartY = event.clientY;
+  dragStartH = sheetHeight.value;
+  // Keep keyboard access: a pointer press must not steal focus from the handle.
+  handle?.focus();
+  handle?.setPointerCapture?.(event.pointerId);
+  window.addEventListener('pointermove', onResizeMove, { passive: false });
+  window.addEventListener('pointerup', onResizeEnd);
+  window.addEventListener('pointercancel', onResizeEnd);
+}
+
+function onResizeMove(event: PointerEvent) {
+  if (!dragging.value) return;
+  event.preventDefault();
+  // The handle rides the top edge, so dragging up grows the sheet.
+  sheetHeight.value = clampSheetHeight(dragStartH + (dragStartY - event.clientY));
+}
+
+function onResizeEnd() {
+  if (!dragging.value) return;
+  dragging.value = false;
+  window.removeEventListener('pointermove', onResizeMove);
+  window.removeEventListener('pointerup', onResizeEnd);
+  window.removeEventListener('pointercancel', onResizeEnd);
+  persistSheetHeight();
+}
+
+function onResizeKeydown(event: KeyboardEvent) {
+  let next: number;
+  switch (event.key) {
+    case 'ArrowUp':
+      next = sheetHeight.value + RESIZE_STEP;
+      break;
+    case 'ArrowDown':
+      next = sheetHeight.value - RESIZE_STEP;
+      break;
+    case 'PageUp':
+      next = sheetHeight.value + RESIZE_STEP_LARGE;
+      break;
+    case 'PageDown':
+      next = sheetHeight.value - RESIZE_STEP_LARGE;
+      break;
+    case 'Home':
+      next = defaultSheetHeight();
+      break;
+    default:
+      return;
+  }
+  event.preventDefault();
+  sheetHeight.value = clampSheetHeight(next);
+  persistSheetHeight();
+}
+
+function onViewportResize() {
+  viewportMax.value = viewportMaxSheetHeight();
+  // A stored height may no longer fit after the window shrank.
+  sheetHeight.value = clampSheetHeight(sheetHeight.value);
+}
+
 /* ── Lifeline ───────────────────────────────────────────────────────────── */
 
 const LANE_H = 26;
@@ -301,63 +426,91 @@ interface LifeLayout {
   plotR: number;
   from: number;
   to: number;
+  /** Absolute year the age axis counts from — the earliest birth compared. */
+  origin: number;
   ticks: number[];
   people: LifeBlock[];
 }
 
-/** Age is measured from birth, falling back to the first recorded year. */
-function anchorYear(person: PersonProfile): number {
-  if (person.birth !== null) return person.birth;
-  if (!person.points.length) return 0;
+/** Earliest year a profile documents, used when its birth date is unknown. */
+function firstRecordedYear(person: PersonProfile): number | null {
+  if (!person.points.length) return null;
   return Math.min(...person.points.map((point) => point.year));
 }
 
-const birthGap = computed(() => {
-  const list = allPeople.value;
-  if (list.length < 2) return 0;
-  const anchors = list.map(anchorYear);
-  return Math.max(...anchors) - Math.min(...anchors);
-});
+/** Latest year a profile documents, used when its death date is unknown. */
+function lastRecordedYear(person: PersonProfile): number | null {
+  if (!person.points.length) return null;
+  return Math.max(
+    ...person.points.map((point) =>
+      point.yearEnd === null || point.yearEnd === undefined ? point.year : point.yearEnd,
+    ),
+  );
+}
 
-const effectiveMode = computed<'year' | 'age'>(() => {
-  if (axisMode.value === 'year') return 'year';
-  if (axisMode.value === 'age') return 'age';
-  return birthGap.value > 100 ? 'age' : 'year';
-});
-
-const autoAge = computed(() => axisMode.value === 'auto' && effectiveMode.value === 'age');
-
-const life = computed<LifeLayout | null>(() => {
+/**
+ * One absolute-year window shared by every compared life.
+ *
+ * Start is the earliest birth among the open profiles and end the latest death;
+ * a missing date falls back to the person's own recorded span. The window then
+ * widens by any stop that falls outside it, because a record must not be
+ * clipped by an imprecise birth or death. Age mode subtracts this same start
+ * from every life, so both people keep their place on one scale instead of each
+ * restarting at zero.
+ */
+const axisDomain = computed<{ from: number; to: number } | null>(() => {
   const list = allPeople.value.filter((person) => person.points.length > 0);
   if (!list.length) return null;
+
+  let from = Infinity;
+  let to = -Infinity;
+  for (const person of list) {
+    const birth = person.birth ?? firstRecordedYear(person);
+    const death = person.death ?? lastRecordedYear(person);
+    if (birth !== null) from = Math.min(from, birth);
+    if (death !== null) to = Math.max(to, death);
+  }
+  for (const person of list) {
+    for (const point of person.points) {
+      const end =
+        point.yearEnd === null || point.yearEnd === undefined ? point.year : point.yearEnd;
+      from = Math.min(from, point.year);
+      to = Math.max(to, end);
+    }
+  }
+  if (!Number.isFinite(from) || !Number.isFinite(to)) return null;
+  return { from, to };
+});
+
+/** The shared window, spelled out so the axis says what it compares. */
+const sharedScale = computed(() => {
+  const domain = axisDomain.value;
+  const drawn = allPeople.value.filter((person) => person.points.length > 0);
+  // Single-life mode keeps its own scale, so it has nothing to compare against.
+  if (!domain || drawn.length < 2) return '';
+  return ui.tf('trail.axis.shared', {
+    from: formatYearCompact(domain.from, ui.locale),
+    to: formatYearCompact(domain.to, ui.locale),
+  });
+});
+
+const life = computed<LifeLayout | null>(() => {
+  const domain = axisDomain.value;
+  const list = allPeople.value.filter((person) => person.points.length > 0);
+  if (!list.length || !domain) return null;
 
   const width = Math.max(560, lifeWidth.value);
   const plotL = PLOT_LEFT;
   const plotR = Math.max(plotL + 90, width - PLOT_RIGHT);
   const plotW = plotR - plotL;
-  const mode = effectiveMode.value;
+  const mode = axisMode.value;
 
-  const bases = new Map<string, number>();
-  for (const person of list) bases.set(person.personId, anchorYear(person));
-
-  let d0 = Infinity;
-  let d1 = -Infinity;
-  for (const person of list) {
-    const base = bases.get(person.personId) ?? 0;
-    for (const point of person.points) {
-      const end = point.yearEnd === null || point.yearEnd === undefined ? point.year : point.yearEnd;
-      const from = mode === 'age' ? point.year - base : point.year;
-      const to = mode === 'age' ? end - base : end;
-      d0 = Math.min(d0, from, to);
-      d1 = Math.max(d1, from, to);
-    }
-  }
-  if (!Number.isFinite(d0) || !Number.isFinite(d1)) return null;
-
-  if (d1 - d0 < 2) d1 = d0 + 2;
-  const pad = (d1 - d0) * 0.02;
-  d0 = mode === 'age' ? Math.max(0, d0 - pad) : d0 - pad;
-  d1 += pad;
+  // Age zero is the earliest birth across the comparison, never a private one.
+  const origin = domain.from;
+  const span = Math.max(2, domain.to - origin);
+  const pad = span * 0.02;
+  const d0 = mode === 'age' ? 0 : origin - pad;
+  const d1 = mode === 'age' ? span + pad : origin + span + pad;
 
   const xFor = (value: number) =>
     plotL + ((value - d0) / (d1 - d0)) * plotW;
@@ -367,15 +520,14 @@ const life = computed<LifeLayout | null>(() => {
   let cursor = AXIS_H + 12;
   const peopleBlocks: LifeBlock[] = list.map((person, index) => {
     const color = COLORS[index % COLORS.length];
-    const base = bases.get(person.personId) ?? 0;
     const lanes = buildLanes(person.points);
     const laneTop = cursor + BLOCK_HEAD;
 
     const stops: LifeStop[] = [];
     lanes.forEach((lane, row) => {
       for (const stop of lane.stops) {
-        const from = mode === 'age' ? stop.year - base : stop.year;
-        const to = mode === 'age' ? stop.yearEnd - base : stop.yearEnd;
+        const from = mode === 'age' ? stop.year - origin : stop.year;
+        const to = mode === 'age' ? stop.yearEnd - origin : stop.yearEnd;
         const x1 = Math.max(plotL, xFor(from));
         const x2 = Math.max(x1 + 4, xFor(Math.max(from, to)));
         const cy = laneTop + row * LANE_H + LANE_H / 2;
@@ -423,6 +575,7 @@ const life = computed<LifeLayout | null>(() => {
     plotR,
     from: d0,
     to: d1,
+    origin,
     ticks,
     people: peopleBlocks,
   };
@@ -452,12 +605,12 @@ function selectStop(event: MouseEvent, block: LifeBlock, stop: LifeStop) {
   focusPoint(stop.point);
 }
 
-/** Where the shared timeline year lands inside one person's block. */
-function cursorX(block: LifeBlock): number | null {
+/** Where the shared timeline year lands on the one axis both blocks share. */
+function cursorX(): number | null {
   const layout = life.value;
   if (!layout) return null;
-  const base = layout.mode === 'age' ? anchorYear(block.profile) : 0;
-  const x = plotX(timeline.year - base);
+  const value = layout.mode === 'age' ? timeline.year - layout.origin : timeline.year;
+  const x = plotX(value);
   if (x < layout.plotL - 1 || x > layout.plotR + 1) return null;
   return x;
 }
@@ -471,10 +624,15 @@ function onKey(event: KeyboardEvent) {
 onMounted(() => {
   void people.ensureIndex();
   window.addEventListener('keydown', onKey);
+  window.addEventListener('resize', onViewportResize);
 });
 
 onBeforeUnmount(() => {
   window.removeEventListener('keydown', onKey);
+  window.removeEventListener('resize', onViewportResize);
+  window.removeEventListener('pointermove', onResizeMove);
+  window.removeEventListener('pointerup', onResizeEnd);
+  window.removeEventListener('pointercancel', onResizeEnd);
   resizeObserver?.disconnect();
   resizeObserver = null;
 });
@@ -505,7 +663,25 @@ watch(
     :aria-label="ui.t('trail.title')"
     @click.self="emit('close')"
   >
-    <article ref="sheetRef" class="sheet">
+    <article ref="sheetRef" class="sheet" :class="{ resizing: dragging }" :style="sheetStyle">
+      <div
+        class="resize"
+        role="separator"
+        aria-orientation="horizontal"
+        :aria-label="ui.t('trail.resize')"
+        :aria-valuemin="MIN_SHEET_H"
+        :aria-valuemax="viewportMax"
+        :aria-valuenow="sheetHeight"
+        :aria-valuetext="ui.tf('trail.resize.value', { n: sheetHeight })"
+        tabindex="0"
+        :title="ui.t('trail.resize')"
+        @pointerdown="onResizeStart"
+        @keydown="onResizeKeydown"
+        @dblclick="resetSheetHeight"
+      >
+        <span class="resize-grip" aria-hidden="true" />
+      </div>
+
       <header class="head">
         <div class="who">
           <span class="cap">{{ ui.t('trail.subtitle') }}</span>
@@ -575,7 +751,7 @@ watch(
         <!-- The axis switch shares this row: a separate bar cost 36px of map. -->
         <div class="seg">
           <button
-            v-for="mode in (['auto', 'year', 'age'] as const)"
+            v-for="mode in (['year', 'age'] as const)"
             :key="mode"
             type="button"
             :class="{ on: axisMode === mode }"
@@ -584,7 +760,7 @@ watch(
             {{ ui.t(`trail.axis.${mode}`) }}
           </button>
         </div>
-        <span v-if="autoAge" class="note">{{ ui.t('trail.axis.autoNote') }}</span>
+        <span v-if="sharedScale" class="note">{{ sharedScale }}</span>
       </div>
 
       <div class="panel life-panel">
@@ -635,10 +811,10 @@ watch(
               </text>
 
               <line
-                v-if="cursorX(block) !== null"
+                v-if="cursorX() !== null"
                 class="now-line"
-                :x1="cursorX(block) ?? 0"
-                :x2="cursorX(block) ?? 0"
+                :x1="cursorX() ?? 0"
+                :x2="cursorX() ?? 0"
                 :y1="block.top + 4"
                 :y2="block.top + block.height - 4"
               />
@@ -755,8 +931,7 @@ watch(
 .sheet {
   position: relative;
   width: min(1280px, 100%);
-  height: 36vh;
-  max-height: 400px;
+  /* Height comes from `sheetStyle`; this is only the floor it may not cross. */
   min-height: 280px;
   display: flex;
   flex-direction: column;
@@ -772,6 +947,11 @@ watch(
   pointer-events: auto;
 }
 
+/* A drag must not leave the pointer selecting text across the drawer. */
+.sheet.resizing {
+  user-select: none;
+}
+
 @keyframes rise {
   from {
     opacity: 0;
@@ -779,48 +959,94 @@ watch(
   }
 }
 
+/* ── resize handle ──────────────────────────────────────────────────────── */
+
+.resize {
+  position: absolute;
+  z-index: 4;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: ns-resize;
+  /* The browser must not pan the page when the handle is dragged. */
+  touch-action: none;
+  user-select: none;
+}
+
+.resize-grip {
+  width: 44px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--rule-2);
+  opacity: 0.75;
+  transition: background 120ms var(--ease), opacity 120ms var(--ease);
+}
+
+.resize:hover .resize-grip,
+.resize:focus-visible .resize-grip {
+  background: var(--rust);
+  opacity: 1;
+}
+
+.resize:focus-visible {
+  outline: 2px solid var(--rust);
+  outline-offset: -2px;
+}
+
 /* ── head ───────────────────────────────────────────────────────────────── */
 
 .head {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   justify-content: space-between;
-  gap: 18px;
-  padding: 16px 20px 12px;
+  gap: 12px;
+  padding: 12px 18px 8px;
   border-bottom: 1px solid var(--rule);
 }
 
+/* Name, era label and lifespan share one baseline row to leave height for the
+   lifeline; the comparison row below is the only other piece of chrome. */
 .who {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 1px 10px;
   min-width: 0;
 }
 
 .who h2 {
-  margin: 2px 0 0;
-  font-size: var(--fs-h1);
+  margin: 0;
+  font-size: var(--fs-h2);
   line-height: 1.15;
 }
 
 .lead {
-  margin: 5px 0 0;
+  display: flex;
+  align-items: baseline;
+  margin: 0;
   font-size: var(--fs-sm);
   color: var(--ink-2);
 }
 
 .sep {
-  margin: 0 6px;
+  margin: 0 5px;
   color: var(--ink-4);
 }
 
 .head-tools {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 8px;
   flex: none;
 }
 
 .close {
-  width: 30px;
-  height: 30px;
+  width: 28px;
+  height: 28px;
   font-size: 14px;
   color: var(--ink-2);
   background: transparent;
@@ -838,8 +1064,8 @@ watch(
 .compare {
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 9px 20px;
+  gap: 8px;
+  padding: 5px 18px;
   border-bottom: 1px solid var(--rule);
   background: color-mix(in srgb, var(--paper-2) 45%, transparent);
 }
@@ -847,16 +1073,16 @@ watch(
 .chips {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 4px;
   min-width: 0;
 }
 
 .chip {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 3px 8px;
-  font-size: var(--fs-sm);
+  gap: 5px;
+  padding: 2px 7px;
+  font-size: var(--fs-label);
   color: var(--ink);
   border: 1px solid var(--rule-2);
   background: var(--card);
@@ -903,8 +1129,8 @@ watch(
 /* The comparison entry point has to read as an action, not as a search box. */
 .add-person {
   flex: none;
-  padding: 4px 10px;
-  font-size: var(--fs-sm);
+  padding: 3px 9px;
+  font-size: var(--fs-label);
   color: var(--ink-2);
   background: transparent;
   border: 1px dashed var(--rule-2);
@@ -1013,7 +1239,7 @@ watch(
 }
 
 .seg button {
-  padding: 3px 10px;
+  padding: 2px 9px;
   font-size: var(--fs-label);
   color: var(--ink-2);
   background: transparent;
@@ -1177,7 +1403,7 @@ watch(
 /* ── drawer: shared cursor and the dated ledger ─────────────────────────── */
 
 .cursor-chip {
-  padding: 4px 9px;
+  padding: 2px 8px;
   font-size: var(--fs-label);
   color: var(--ink-2);
   background: var(--paper-2);
