@@ -40,6 +40,15 @@ const PALETTE = ['--indigo', '--olive', '--ochre', '--teal', '--violet', '--rust
  */
 const INTERACTIVE_SCALE = 0.7;
 
+/**
+ * How many top-most objects one hover may look through for a polity.
+ *
+ * Every extra candidate is another full render into the pick buffer, so the
+ * bound is deliberate: the stack over a wash is a name label, the modern-border
+ * reference line and then the fill, and nothing deeper changes the answer.
+ */
+const HOVER_DRILL_LIMIT = 4;
+
 function css(name: string, fallback: string): string {
   const v = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
   return v || fallback;
@@ -271,6 +280,24 @@ class GlobeEngine {
   private eventIndex: TimelineEvent[] = [];
   /** True between camera `moveStart` and `moveEnd`, i.e. during a drag or zoom. */
   private interacting = false;
+  /**
+   * Last pointer position over the canvas.
+   *
+   * Hover normally rides on pointer motion, but a layer rebuild and the end of a
+   * camera gesture both leave the pointer still while the entity it pointed at
+   * is replaced or its highlight cleared. Keeping the position is what lets
+   * those two events re-pick instead of waiting for the reader to nudge the
+   * mouse three pixels.
+   */
+  private hoverPosition: Cesium.Cartesian2 | null = null;
+  /** Hover gate state: accumulated travel, last sample, last pick time. */
+  private hoverTravelled = 0;
+  private hoverPrev: Cesium.Cartesian2 | null = null;
+  private hoverPickedAt = 0;
+  /** One-frame deferral of a forced re-pick; `moveEnd` fires inside the render. */
+  private hoverRefreshFrame: number | null = null;
+  /** Removes the pointer-leave listener, which is a DOM one, not a Cesium handler. */
+  private canvasCleanup: (() => void) | null = null;
   /** Pending "camera settled" callback, coalesced across one gesture. */
   private settleTimer: ReturnType<typeof setTimeout> | null = null;
 
@@ -419,6 +446,33 @@ class GlobeEngine {
     if (!viewer) return;
     this.interacting = false;
     if (viewer.resolutionScale !== 1) viewer.resolutionScale = 1;
+    /*
+     * The drag cleared the hover at `moveStart` and left the pointer where it
+     * lifted, so the feedback has to be resolved once more. `moveEnd` is raised
+     * from inside the scene render pass and a pick is itself a render, hence
+     * the one-frame deferral instead of a direct call.
+     */
+    this.scheduleHoverRefresh();
+  }
+
+  /**
+   * Resolve hover again at the last pointer position, bypassing the move gate.
+   *
+   * Only safe from code that runs outside the render pass; camera events go
+   * through `scheduleHoverRefresh` so the pick cannot re-enter the renderer.
+   */
+  private refreshHover() {
+    if (!this.hoverPosition) return;
+    this.handleHover(this.hoverPosition, true);
+  }
+
+  /** Defer one forced hover refresh to the next frame, coalesced per gesture. */
+  private scheduleHoverRefresh() {
+    if (this.hoverRefreshFrame !== null) return;
+    this.hoverRefreshFrame = window.requestAnimationFrame(() => {
+      this.hoverRefreshFrame = null;
+      this.refreshHover();
+    });
   }
 
   /**
@@ -451,6 +505,21 @@ class GlobeEngine {
       if (!h.isDestroyed()) h.destroy();
     }
     this.handlers = [];
+    /*
+     * The hover re-pick must not survive the viewer: its deferred frame would
+     * otherwise run a pick against a destroyed scene, and the stored position
+     * would point into a canvas that no longer exists.
+     */
+    if (this.hoverRefreshFrame !== null) {
+      window.cancelAnimationFrame(this.hoverRefreshFrame);
+      this.hoverRefreshFrame = null;
+    }
+    this.canvasCleanup?.();
+    this.canvasCleanup = null;
+    this.hoverPosition = null;
+    this.hoverPrev = null;
+    this.hoverTravelled = 0;
+    this.hoverPickedAt = 0;
     this.handles = [];
     this.sceneHandles.clear();
     this.hovered = null;
@@ -616,44 +685,35 @@ class GlobeEngine {
     this.handlers.push(click);
 
     let queued = false;
-    let last: Cesium.Cartesian2 | null = null;
-    let prev: Cesium.Cartesian2 | null = null;
-    let travelled = 0;
-    let pickedAt = 0;
     const move = new Cesium.ScreenSpaceEventHandler(canvas);
     move.setInputAction((movement: Cesium.ScreenSpaceEventHandler.MotionEvent) => {
       // No hover work while the camera moves: a pick is an extra full render of
       // a scene that is already being redrawn every frame.
       if (this.interacting) return;
-      last = movement.endPosition;
+      // Kept for the forced re-picks a rebuild or a finished gesture needs.
+      this.hoverPosition = Cesium.Cartesian2.clone(movement.endPosition);
       if (queued) return;
       queued = true;
       requestAnimationFrame(() => {
         queued = false;
-        if (!last) return;
-        /*
-         * A pick is an off-screen scene render, so it costs far more than a
-         * frame. Two gates keep it off the hot path: the pointer must have
-         * travelled at all (sub-pixel jitter never triggers a pick), and no
-         * second pick may start within 80 ms of the last one.
-         *
-         * Distance accumulates frame to frame. An earlier version measured
-         * from the position of the last *successful* pick, which deadlocked:
-         * that anchor started null, so the very first move could never reach
-         * the threshold, so the anchor was never set, so no hover ever fired.
-         */
-        const now = performance.now();
-        if (prev) {
-          travelled += Math.abs(last.x - prev.x) + Math.abs(last.y - prev.y);
-        }
-        prev = Cesium.Cartesian2.clone(last);
-        if (travelled < 3 || now - pickedAt < 80) return;
-        travelled = 0;
-        pickedAt = now;
-        this.handleHover(last);
+        if (!this.hoverPosition) return;
+        // The travel/time gate lives in `handleHover`, where the forced calls
+        // can bypass it without duplicating the rule.
+        this.handleHover(this.hoverPosition);
       });
     }, Cesium.ScreenSpaceEventType.MOUSE_MOVE);
     this.handlers.push(move);
+
+    /*
+     * A stored position must not outlive the pointer being on the canvas:
+     * otherwise a year change made from the toolbar would light up whichever
+     * polity happens to sit under a position nobody is pointing at.
+     */
+    const onLeave = () => {
+      this.hoverPosition = null;
+    };
+    canvas.addEventListener('pointerleave', onLeave);
+    this.canvasCleanup = () => canvas.removeEventListener('pointerleave', onLeave);
   }
 
   private eventFromPick(pick: PickResult | undefined): TimelineEvent | null {
@@ -700,6 +760,26 @@ class GlobeEngine {
     return null;
   }
 
+  /**
+   * Look through the top-most object for a polity.
+   *
+   * `scene.pick` returns only the top-most hit, and that hit is frequently not a
+   * polity even when a polity sits right under the pointer: a name label covers
+   * its own wash, and the modern-border reference line is drawn above the
+   * historical fill. Treating such a hit as "no polity" is what made hovering a
+   * polity's name leave the map dark.
+   */
+  private polityThroughTopMost(position: Cesium.Cartesian2): PolityHandle | null {
+    const viewer = this.viewer;
+    if (!viewer) return null;
+    const candidates = viewer.scene.drillPick(position, HOVER_DRILL_LIMIT) as PickResult[];
+    for (const candidate of candidates) {
+      const handle = this.polityFromPick(candidate);
+      if (handle) return handle;
+    }
+    return null;
+  }
+
   private warFromPick(pick: PickResult | undefined): string | null {
     if (!pick) return null;
     const id = (pick as { id?: unknown }).id;
@@ -709,28 +789,62 @@ class GlobeEngine {
     return null;
   }
 
-  private handleHover(position: Cesium.Cartesian2) {
+  /**
+   * Resolve one hover target at `position` and apply its feedback.
+   *
+   * `force` skips the travel/time gate; forced calls exist because a layer
+   * rebuild and the end of a camera gesture both remove the highlight without
+   * any pointer motion to re-trigger the normal path.
+   */
+  private handleHover(position: Cesium.Cartesian2, force = false) {
     const viewer = this.viewer;
     if (!viewer) return;
     // A frame queued by requestAnimationFrame can land after the drag began.
     if (this.interacting) return;
 
+    if (!force) {
+      /*
+       * A pick is an off-screen scene render, so it costs far more than a
+       * frame. Two gates keep it off the hot path: the pointer must have
+       * travelled at all (sub-pixel jitter never triggers a pick), and no
+       * second pick may start within 80 ms of the last one.
+       *
+       * Distance accumulates frame to frame. An earlier version measured
+       * from the position of the last *successful* pick, which deadlocked:
+       * that anchor started null, so the very first move could never reach
+       * the threshold, so the anchor was never set, so no hover ever fired.
+       */
+      const now = performance.now();
+      if (this.hoverPrev) {
+        this.hoverTravelled +=
+          Math.abs(position.x - this.hoverPrev.x) + Math.abs(position.y - this.hoverPrev.y);
+      }
+      this.hoverPrev = Cesium.Cartesian2.clone(position);
+      if (this.hoverTravelled < 3 || now - this.hoverPickedAt < 80) return;
+      this.hoverTravelled = 0;
+      this.hoverPickedAt = now;
+    }
+
     /*
-     * One pick, not six.
+     * One pick, then at most one bounded drill.
      *
-     * `drillPick(position, 6)` re-renders the whole scene into the pick buffer
-     * once per hit it looks for, so a single mouse move could cost six full
-     * scene passes — that is the ~1 s stall on hover. Event markers and war
+     * `drillPick` re-renders the whole scene into the pick buffer once per hit
+     * it looks for, so a single mouse move could cost several full scene
+     * passes — that is the ~1 s stall on hover. Event markers and war
      * billboards both float at BOUNDARY_ALTITUDE, well above the ground-level
      * polygons, so the single top-most hit already resolves them in the right
-     * order. Nothing here needs to see through a polygon.
+     * order. The drill is the fallback for a hit that belongs to none of our
+     * layers, which keeps a hover over empty ground at one pick.
      */
-    const pick = viewer.scene.pick(position) as PickResult | undefined;
+    const top = viewer.scene.pick(position) as PickResult | undefined;
 
-    const stop = this.trailNodeFromPick(pick);
-    const event = stop ? null : this.eventFromPick(pick);
-    const polity = event ? null : this.polityFromPick(pick);
-    const warId = event || polity ? null : this.warFromPick(pick);
+    const stop = this.trailNodeFromPick(top);
+    const event = stop ? null : this.eventFromPick(top);
+    let polity = event ? null : this.polityFromPick(top);
+    const warId = event || polity ? null : this.warFromPick(top);
+    if (!stop && !event && !polity && !warId && top) {
+      polity = this.polityThroughTopMost(position);
+    }
 
     // Event tooltip
     if (event) {
@@ -763,17 +877,18 @@ class GlobeEngine {
     if (!polygon) return;
     const accent = Cesium.Color.fromCssColorString(css('--accent', '#b0522d')).withAlpha(0.95);
     /*
-     * Boundary-only polities have no wash to brighten, so their hover cue has to
-     * live on the outline: it switches to a lifted red instead. That is the only
-     * lever a 1 px Cesium polygon outline offers, but against a rust red line
-     * the change still reads as "this one, right here".
+     * Satellite polities are boundary-only: their 4% fill exists to stay
+     * pickable, not to tint the imagery, so the hover cue lifts that wash to a
+     * level the eye can read. The outline can only help: Cesium draws polygon
+     * outlines one device pixel wide regardless of outlineWidth, so a colour
+     * shift there is invisible on its own.
      */
-    const borderOnly = handle.fill.alpha === 0;
-    if (!borderOnly) {
-      polygon.material = new Cesium.ColorMaterialProperty(
-        handle.fill.withAlpha(Math.min(1, handle.fill.alpha + 0.32)),
-      );
-    }
+    const borderOnly = this.base === 'satellite';
+    polygon.material = new Cesium.ColorMaterialProperty(
+      borderOnly
+        ? handle.fill.withAlpha(0.26)
+        : handle.fill.withAlpha(Math.min(1, handle.fill.alpha + 0.32)),
+    );
     polygon.outlineColor = new Cesium.ConstantProperty(
       borderOnly ? accent.brighten(0.55, new Cesium.Color()).withAlpha(1) : accent,
     );
@@ -1522,14 +1637,18 @@ class GlobeEngine {
    * from its neighbours: a single-pixel outline nearly disappears against it.
    * Satellite imagery already carries its own colour and texture, so a wash on
    * top of it just hazes over the terrain the basemap is there to show — there
-   * the polity is its boundary only, drawn in the rust accent as a red line.
+   * the polity reads as an outline with a bare minimum of tint.
    */
   private polityStyle(name: string): { fill: Cesium.Color; stroke: Cesium.Color } {
     if (this.base === 'satellite') {
       const red = Cesium.Color.fromCssColorString(css('--rust', '#b0522d'));
-      // Alpha 0 rather than a missing material: the fill has to stay pickable so
-      // hovering the interior still raises the hover card.
-      return { fill: red.withAlpha(0), stroke: red.withAlpha(0.92) };
+      /*
+       * The wash has to be opaque enough to be written into the pick buffer:
+       * Cesium drops fully transparent fragments from it, so alpha 0 turned the
+       * interior into a hole that only the 1 px outline could be hovered on. It
+       * stays far too faint to haze over the imagery; the hover state lifts it.
+       */
+      return { fill: red.withAlpha(0.04), stroke: red.withAlpha(0.92) };
     }
     return {
       fill: Cesium.Color.fromCssColorString(
@@ -1568,8 +1687,10 @@ class GlobeEngine {
    *      silently;
    *   2. boundaries are the polygon outline itself, so they can never be
    *      occluded by the surface the way a ground-hugging polyline was;
-   *   3. styling comes from `polityStyle`, which drops the fill entirely over
-   *      satellite imagery and leaves only the red boundary.
+   *   3. styling comes from `polityStyle`, which keeps only a faint tint over
+   *      satellite imagery and leans on the red boundary;
+   *   4. each name label is registered under its polity's handle, so hovering a
+   *      name highlights the polity the same way hovering the wash does.
    */
   renderPolities(
     features: PolityFeature[],
@@ -1619,6 +1740,9 @@ class GlobeEngine {
         if (!name) continue;
 
         const { fill, stroke } = this.polityStyle(name);
+        // First part drawn for this feature; the name label is registered as a
+        // hover target under it so pointing at a name resolves to its polity.
+        let primary: PolityHandle | null = null;
 
         const polygons: number[][][][] =
           feature.geometry.type === 'Polygon'
@@ -1678,6 +1802,7 @@ class GlobeEngine {
             const handle: PolityHandle = { entity, feature, fill, stroke };
             this.handles.push(handle);
             this.sceneHandles.set(entity.id as unknown as string, handle);
+            if (!primary) primary = handle;
           } catch {
             // A single malformed ring must not abort the whole layer.
           }
@@ -1717,6 +1842,13 @@ class GlobeEngine {
             },
           });
           this.polityLabels.push(labelEntity);
+          /*
+           * The label is drawn above the wash it names, so it is what a pick
+           * returns first when the pointer is on the name. Registering it under
+           * the same handle makes the name hoverable exactly like the polygon,
+           * which is how the flat map behaves too.
+           */
+          if (primary) this.sceneHandles.set(labelEntity.id as unknown as string, primary);
         }
       }
     } finally {
@@ -1724,6 +1856,13 @@ class GlobeEngine {
     }
 
     this.withheld = withheldParts;
+    /*
+     * The rebuild dropped the highlight and every hoverable id changed, so the
+     * pointer that was highlighting something a moment ago now highlights
+     * nothing until it moves again. Re-resolve it here instead of waiting for
+     * the next mouse move.
+     */
+    this.refreshHover();
   }
 
   /** Polygon parts not drawn in the last render because of the camera budget. */
