@@ -369,7 +369,7 @@ header .left {
   gap: 5px;
 }
 header h2 {
-  font-size: 24px;
+  font-size: var(--fs-h2);
   line-height: 1.2;
 }
 .close {
@@ -388,13 +388,13 @@ header h2 {
 }
 .lead {
   margin-top: 12px;
-  font-size: 14px;
+  font-size: var(--fs-body);
   line-height: 1.9;
   color: var(--ink-2);
   text-align: justify;
 }
 .repo a {
-  font-size: 13px;
+  font-size: var(--fs-sm);
   color: var(--rust);
   text-decoration: none;
 }
@@ -410,7 +410,7 @@ section h3 {
   margin-bottom: 9px;
 }
 section p {
-  font-size: 13.5px;
+  font-size: var(--fs-sm);
   line-height: 1.85;
   color: var(--ink-2);
   text-align: justify;
@@ -432,17 +432,17 @@ section p {
   gap: 8px;
 }
 .attribution a {
-  font-size: 13.5px;
+  font-size: var(--fs-sm);
   color: var(--ink);
 }
 .attribution p {
   flex: 1 0 100%;
-  font-size: 12.5px;
+  font-size: var(--fs-sm);
   color: var(--ink-3);
 }
 .lic {
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: var(--fs-label);
   letter-spacing: 0.06em;
   color: var(--ink-4);
   border: 1px solid var(--rule-2);
@@ -461,7 +461,7 @@ section p {
 }
 .tail {
   margin-top: 10px;
-  font-size: 12.5px;
+  font-size: var(--fs-sm);
   color: var(--ink-4);
 }
 .points {
@@ -472,7 +472,7 @@ section p {
   gap: 7px;
 }
 .points li {
-  font-size: 13.5px;
+  font-size: var(--fs-sm);
   line-height: 1.8;
   color: var(--ink-2);
 }
@@ -488,7 +488,7 @@ table {
 }
 caption {
   text-align: left;
-  font-size: 12px;
+  font-size: var(--fs-label);
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--ink-4);
@@ -500,7 +500,7 @@ td {
   vertical-align: top;
   padding: 5px 8px;
   border-bottom: 1px solid var(--rule);
-  font-size: 12.5px;
+  font-size: var(--fs-sm);
   line-height: 1.6;
   color: var(--ink-2);
   font-weight: 400;
@@ -517,7 +517,7 @@ td {
   min-width: 640px;
 }
 .tbl thead th {
-  font-size: 11.5px;
+  font-size: var(--fs-label);
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--ink-4);

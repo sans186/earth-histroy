@@ -70,19 +70,30 @@
   --font-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Consolas, monospace;
 
   /*
-   * Body sizes were 11-13px across the cards, which is below a comfortable
-   * reading size on a 1280px-wide layout. Everything gains roughly a step;
-   * labels gain less than body text so the hierarchy stays readable. A second
-   * pass lifted the whole scale again — the introduction cards were still the
-   * smallest text on screen, and they are the part people actually read.
+   * Type scale, third pass: one step up across the board (+6% to +9% per tier).
+   * The first two passes nudged individual cards; readers kept reporting that
+   * the whole app felt small, so the lift now happens here, at the only place
+   * that every component reads from.
+   *
+   * The small tiers gain slightly more than the display tier so the hierarchy
+   * does not flatten out: display +8.7%, h1 +7.7%, h2 +9.1%, h3 +8.6%,
+   * body +6.5%, sm +7.1%, label +8.7%.
+   *
+   * --fs-micro is new: the 10-11px tail that used to be hard-coded inside dense
+   * badges and mono meta now has a token, so those spots stop drifting from the
+   * scale (and stop needing a literal in the component).
+   *
+   * Line-heights are ratios, not pixels, so no leading adjustment is needed —
+   * the same 1.55 ratio yields proportionally more leading at a larger size.
    */
-  --fs-display: 46px;
-  --fs-h1: 26px;
-  --fs-h2: 22px;
-  --fs-h3: 17.5px;
-  --fs-body: 15.5px;
-  --fs-sm: 14px;
-  --fs-label: 11.5px;
+  --fs-display: 50px;
+  --fs-h1: 28px;
+  --fs-h2: 24px;
+  --fs-h3: 19px;
+  --fs-body: 16.5px;
+  --fs-sm: 15px;
+  --fs-label: 12.5px;
+  --fs-micro: 11.5px;
 
   --track-label: 0.2em;
 

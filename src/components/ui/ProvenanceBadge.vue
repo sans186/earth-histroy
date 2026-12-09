@@ -44,7 +44,7 @@ const ui = useUiStore();
 .tag {
   padding: 1px 5px;
   font-family: var(--font-mono);
-  font-size: 10.5px;
+  font-size: var(--fs-micro);
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--ink-3);
@@ -55,7 +55,7 @@ const ui = useUiStore();
   border-color: currentColor;
 }
 .level {
-  font-size: 11.5px;
+  font-size: var(--fs-label);
   letter-spacing: 0.08em;
   color: var(--ink-4);
 }
@@ -65,7 +65,7 @@ details {
 summary {
   cursor: pointer;
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: var(--fs-micro);
   letter-spacing: 0.08em;
   color: var(--ink-4);
 }
@@ -79,7 +79,7 @@ ul {
   display: flex;
   flex-direction: column;
   gap: 3px;
-  font-size: 11.5px;
+  font-size: var(--fs-label);
   line-height: 1.6;
   color: var(--ink-3);
 }

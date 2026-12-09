@@ -282,7 +282,7 @@ function yearText(hit: SearchHit): string {
 .head h2 {
   margin: 0;
   font-family: var(--font-display);
-  font-size: 14px;
+  font-size: var(--fs-body);
   font-weight: 600;
   letter-spacing: 0.06em;
 }
@@ -371,14 +371,14 @@ function yearText(hit: SearchHit): string {
 }
 .alt {
   color: var(--ink-3);
-  font-size: 11.5px;
+  font-size: var(--fs-label);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 .mono {
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: var(--fs-label);
   color: var(--ink-4);
   flex: none;
 }

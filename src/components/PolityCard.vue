@@ -502,14 +502,14 @@ header {
   min-width: 0;
 }
 header h3 {
-  font-size: 19px;
+  font-size: var(--fs-h3);
   margin-top: 5px;
   line-height: 1.35;
 }
 .alt {
   display: block;
   margin-top: 2px;
-  font-size: 13.5px;
+  font-size: var(--fs-sm);
   color: var(--ink-3);
 }
 .close {
@@ -524,7 +524,7 @@ header h3 {
 .about {
   margin: 0;
   padding: 11px 16px 0;
-  font-size: 14px;
+  font-size: var(--fs-body);
   line-height: 1.72;
   color: var(--ink-2);
   /* Four lines read as a summary; the toggle below reveals the rest. */
@@ -543,7 +543,7 @@ header h3 {
   display: block;
   width: fit-content;
   margin: 7px 16px 0 auto;
-  font-size: 13.5px;
+  font-size: var(--fs-sm);
   color: var(--accent);
   text-decoration: underline;
   text-underline-offset: 3px;
@@ -561,14 +561,14 @@ dl > div {
   gap: 10px;
 }
 dt {
-  font-size: 12px;
+  font-size: var(--fs-label);
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--ink-4);
 }
 dd {
   margin: 0 0 0 auto;
-  font-size: 13.5px;
+  font-size: var(--fs-sm);
   color: var(--ink-2);
 }
 
@@ -590,7 +590,7 @@ dd {
 /* A corrected record: the value shown is an explanation, not a datum. */
 .facts dd.note {
   color: var(--ink-3);
-  font-size: 11px;
+  font-size: var(--fs-label);
 }
 .approx {
   color: var(--ink-4);
@@ -599,7 +599,7 @@ dd {
 .provenance {
   margin: -4px 0 0;
   padding: 0 16px 11px;
-  font-size: 11px;
+  font-size: var(--fs-label);
   line-height: 1.6;
   color: var(--ink-4);
 }
@@ -607,7 +607,7 @@ dd {
   display: flex;
   gap: 14px;
   padding: 0 16px 11px;
-  font-size: 12px;
+  font-size: var(--fs-label);
   color: var(--ink-3);
 }
 .related b {
@@ -623,7 +623,7 @@ dd {
 }
 .capitals h4 {
   margin: 0;
-  font-size: 12px;
+  font-size: var(--fs-label);
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--ink-4);
@@ -640,7 +640,7 @@ dd {
   background: none;
   color: var(--ink-2);
   font: inherit;
-  font-size: 13.5px;
+  font-size: var(--fs-sm);
   text-align: left;
   cursor: pointer;
 }
@@ -649,11 +649,11 @@ dd {
 }
 .capital-en {
   margin-left: 6px;
-  font-size: 11px;
+  font-size: var(--fs-label);
   color: var(--ink-4);
 }
 .capital-years {
-  font-size: 11px;
+  font-size: var(--fs-label);
   color: var(--ink-4);
   white-space: nowrap;
 }
@@ -668,7 +668,7 @@ dd {
 }
 .capital-body p {
   margin: 0;
-  font-size: 12.5px;
+  font-size: var(--fs-sm);
   line-height: 1.7;
   color: var(--ink-3);
 }
@@ -676,7 +676,7 @@ dd {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
-  font-size: 11px;
+  font-size: var(--fs-label);
   color: var(--ink-4);
 }
 .capital-meta a {
@@ -692,7 +692,7 @@ dd {
 .capital-foot .ghost {
   width: auto;
   padding: 4px 10px;
-  font-size: 12px;
+  font-size: var(--fs-sm);
 }
 footer {
   padding: 11px 16px;
@@ -705,7 +705,7 @@ footer {
   width: 100%;
   border: 1px solid var(--rule-2);
   padding: 6px 10px;
-  font-size: 13px;
+  font-size: var(--fs-sm);
   color: var(--ink-2);
 }
 .ghost.on,

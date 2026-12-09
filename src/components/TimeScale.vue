@@ -258,7 +258,7 @@ function applyJump() {
   width: 34px;
   height: 26px;
   font-family: var(--font-mono);
-  font-size: 12.5px;
+  font-size: var(--fs-sm);
   color: var(--ink-2);
 }
 .steps button + button {
@@ -285,7 +285,7 @@ function applyJump() {
   width: 82px;
   height: 24px;
   padding: 0 7px;
-  font-size: 13px;
+  font-size: var(--fs-sm);
   color: var(--ink);
   background: var(--paper);
   border: 0;
@@ -297,7 +297,7 @@ function applyJump() {
 .jump button {
   height: 24px;
   padding: 0 10px;
-  font-size: 12px;
+  font-size: var(--fs-label);
   letter-spacing: 0.12em;
   color: var(--ink-2);
 }
@@ -327,7 +327,7 @@ function applyJump() {
 .era {
   position: absolute;
   top: 0;
-  font-size: 11px;
+  font-size: var(--fs-label);
   letter-spacing: 0.16em;
   color: var(--ink-4);
   border-left: 1px solid var(--rule-2);
@@ -379,7 +379,7 @@ function applyJump() {
   right: 0;
   top: 40px;
   font-family: var(--font-mono);
-  font-size: 9.5px;
+  font-size: var(--fs-micro);
   color: var(--ink-4);
 }
 .names span {
@@ -408,13 +408,13 @@ function applyJump() {
   gap: 3px;
 }
 .year {
-  font-size: 26px;
+  font-size: var(--fs-h1);
   font-weight: 600;
   line-height: 1;
 }
 .year small {
   font-family: var(--font-sans);
-  font-size: 12px;
+  font-size: var(--fs-label);
   letter-spacing: 0.16em;
   color: var(--ink-3);
   margin-right: 5px;
@@ -422,7 +422,7 @@ function applyJump() {
 .meta {
   display: flex;
   gap: 10px;
-  font-size: 12px;
+  font-size: var(--fs-label);
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--ink-3);

@@ -78,7 +78,7 @@ input:focus-visible + .box {
 .hint {
   margin-left: auto;
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: var(--fs-micro);
   letter-spacing: 0.1em;
   color: var(--ink-4);
   text-transform: uppercase;

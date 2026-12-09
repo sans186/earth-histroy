@@ -1,4 +1,23 @@
-/* Reset + shared primitives. */
+/*
+ * Reset + shared primitives.
+ *
+ * The hover / pressed layer below is written with :where() on purpose, so that
+ * every selector it adds contributes 0 specificity:
+ *
+ * 1. Component styles keep winning on their own merits — `.close:hover`,
+ *    `.sorts button.on`, and every scoped `[data-v-...]` selector is at least
+ *    (0,1,0), so this global layer can never repaint a control that already
+ *    has a designed hover state, and no `!important` arms race is needed.
+ * 2. A component that wants no feedback at all can still turn it off with a
+ *    single class rule, because anything above 0 beats a 0.
+ * 3. The 0 has to hold for the whole compound: `:where(a:not(:disabled)):hover`
+ *    counts only the :hover pseudo-class (0,1,0), while
+ *    `a:not(:disabled):hover` written outside :where() would inherit :not()'s
+ *    argument and jump to (0,2,1) — exactly the fight this file avoids.
+ *
+ * The reset rules below keep their normal specificity: they are a base layer
+ * the components are expected to override.
+ */
 
 *,
 *::before,
@@ -68,6 +87,100 @@ input {
 :focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
+}
+
+/* ── interactive feedback ──────────────────────────────────────────────── */
+
+/*
+ * One global hover / press layer for everything that reads as clickable:
+ * button, [role="button"], a[href], label[role="button"] and tabindex="0"
+ * elements. Every selector is wrapped in :where() so the specificity stays at
+ * 0 — see the file header for why that is the whole point.
+ *
+ * Why the hover wash is an inset film instead of a plain `background-color`:
+ * a fair number of controls reset their background with a single-class rule
+ * (`.close { background: transparent }`, `.x`, `.unpin`, `.entry` ...). Those
+ * land on exactly the (0,1,0) this layer can reach, and being loaded after
+ * base.css they win the tie — a real background-color would be swallowed and
+ * those buttons would hover with no feedback at all, which is the bug. An inset
+ * shadow is not reset by those declarations, paints above the background but
+ * below the label (text stays crisp), and composites over whatever surface the
+ * component already draws — paper panel or filled ink button alike.
+ *
+ * Colours are mixed from tokens, never literals: the film comes from --paper-2
+ * and the text colour is pulled toward --ink.
+ */
+:where(button, [role='button'], a[href], label[role='button'], [tabindex='0']) {
+  transition:
+    background-color 120ms var(--ease),
+    border-color 120ms var(--ease),
+    box-shadow 120ms var(--ease),
+    color 120ms var(--ease),
+    filter 120ms var(--ease),
+    translate 120ms var(--ease);
+}
+
+/*
+ * Hover on a neutral surface: a paper-2 film plus a slightly deeper text colour.
+ *
+ * :disabled and aria-disabled="true" are excluded inside the :where() so a dead
+ * control cannot match at all (a disabled <button> does match :hover in CSS).
+ * [role="slider"] is excluded from the wash because the timeline track is
+ * dragged rather than clicked; it would otherwise light up across the footer.
+ * Filled controls are filtered out here and handled by the next rule.
+ */
+:where(
+    button:not(:disabled):not([aria-disabled='true']),
+    [role='button']:not([aria-disabled='true']),
+    a[href]:not([aria-disabled='true']),
+    label[role='button']:not([aria-disabled='true']),
+    [tabindex='0']:not([aria-disabled='true']):not([role='slider'])
+  ):not(:where(.on, .primary, [aria-pressed='true'])):hover {
+  cursor: pointer;
+  color: color-mix(in srgb, currentColor 80%, var(--ink));
+  box-shadow: inset 0 0 0 999px color-mix(in srgb, var(--paper-2) 85%, transparent);
+}
+
+/*
+ * Filled controls (the primary button, pressed toggles like `.on` tabs) keep
+ * their accent / ink surface: a paper-2 film at the strength above would wash
+ * them out to pale grey. They get a light paper film plus a small brightness
+ * lift instead — the two together read on ink (where a film alone is barely
+ * visible) and on light active chips (where brightness alone is barely visible),
+ * and neither needs a literal colour.
+ */
+:where(
+    button:not(:disabled):not([aria-disabled='true']),
+    [role='button']:not([aria-disabled='true']),
+    a[href]:not([aria-disabled='true']),
+    label[role='button']:not([aria-disabled='true']),
+    [tabindex='0']:not([aria-disabled='true'])
+  ):where(.on, .primary, [aria-pressed='true']):hover {
+  cursor: pointer;
+  filter: brightness(1.08);
+  box-shadow: inset 0 0 0 999px color-mix(in srgb, var(--paper) 14%, transparent);
+}
+
+/*
+ * Press: a 1px drop. `translate` is used rather than `transform` so controls
+ * that centre themselves with `transform: translateX(-50%)` keep their position
+ * while being pressed. The hover film above already deepens the surface, so
+ * press only adds the movement and the two effects do not double up.
+ *
+ * Nothing here touches `outline`, so the :focus-visible ring stays visible on
+ * keyboard focus and on keyboard activation.
+ *
+ * [role="slider"] also stays out of the press: the timeline track is dragged,
+ * and dropping the whole track 1px on mousedown reads as a glitch.
+ */
+:where(
+    button:not(:disabled):not([aria-disabled='true']),
+    [role='button']:not([aria-disabled='true']),
+    a[href]:not([aria-disabled='true']),
+    label[role='button']:not([aria-disabled='true']),
+    [tabindex='0']:not([aria-disabled='true']):not([role='slider'])
+  ):active {
+  translate: 0 1px;
 }
 
 * {
@@ -182,7 +295,7 @@ input {
   gap: 6px;
   max-width: 100%;
   padding: 3px 9px;
-  font-size: 12.5px;
+  font-size: var(--fs-label);
   color: var(--ink-3);
   border: 1px solid var(--rule-2);
   background: transparent;

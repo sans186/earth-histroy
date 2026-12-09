@@ -128,12 +128,12 @@ const eraText = computed(() => (ui.locale === 'zh' ? timeline.era.name : timelin
 }
 .brand h1 {
   font-family: var(--font-display);
-  font-size: 15px;
+  font-size: var(--fs-body);
   font-weight: 600;
   letter-spacing: 0.06em;
 }
 .tag {
-  font-size: 11.5px;
+  font-size: var(--fs-label);
   letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--ink-3);
@@ -167,7 +167,7 @@ nav button.on {
   margin-left: -8px;
 }
 .stages button {
-  font-size: 11.5px;
+  font-size: var(--fs-label);
   letter-spacing: 0.08em;
   padding: 3px 9px;
   color: var(--ink-3);
@@ -225,7 +225,7 @@ nav button.on {
 }
 .lang {
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: var(--fs-label);
   letter-spacing: 0.08em;
 }
 </style>

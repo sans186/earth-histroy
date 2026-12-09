@@ -181,13 +181,15 @@ function certMark(ev: TimelineEvent) {
   border-bottom: 1px solid var(--rule-2);
 }
 .year-head .y {
+  /* The panel year is the anchor of the whole index; drop it to the h1 token
+     and it loses the weight that separates the year from the event titles. */
   font-size: 32px;
   font-weight: 600;
   line-height: 1;
 }
 .year-head .y small {
   font-family: var(--font-sans);
-  font-size: 12px;
+  font-size: var(--fs-label);
   letter-spacing: 0.18em;
   color: var(--ink-3);
   margin-right: 5px;
@@ -197,7 +199,7 @@ function certMark(ev: TimelineEvent) {
   display: flex;
   align-items: baseline;
   gap: 10px;
-  font-size: 12.5px;
+  font-size: var(--fs-sm);
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--ink-3);
@@ -281,7 +283,7 @@ function certMark(ev: TimelineEvent) {
 }
 .year-open em {
   font-style: normal;
-  font-size: 12px;
+  font-size: var(--fs-label);
   line-height: 1.5;
   color: var(--ink-4);
 }
@@ -324,7 +326,7 @@ function certMark(ev: TimelineEvent) {
   background: var(--rust);
 }
 .idx {
-  font-size: 11.5px;
+  font-size: var(--fs-label);
   color: var(--ink-4);
   padding-top: 3px;
 }
@@ -347,7 +349,7 @@ function certMark(ev: TimelineEvent) {
   display: flex;
   align-items: center;
   gap: 7px;
-  font-size: 12px;
+  font-size: var(--fs-label);
   color: var(--ink-3);
   letter-spacing: 0.06em;
 }
@@ -367,7 +369,7 @@ function certMark(ev: TimelineEvent) {
   color: var(--ink-4);
 }
 .cert {
-  font-size: 11.5px;
+  font-size: var(--fs-label);
   color: var(--ink-4);
   border: 1px solid var(--rule-2);
   padding: 0 4px;
@@ -402,7 +404,7 @@ function certMark(ev: TimelineEvent) {
   color: var(--ink-2);
 }
 .empty .h {
-  font-size: 12.5px;
+  font-size: var(--fs-sm);
   color: var(--ink-4);
   line-height: 1.7;
 }
@@ -412,7 +414,7 @@ function certMark(ev: TimelineEvent) {
   justify-content: space-between;
   padding: 8px 18px;
   border-top: 1px solid var(--rule-2);
-  font-size: 11.5px;
+  font-size: var(--fs-label);
   letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--ink-4);

@@ -255,14 +255,14 @@ onBeforeUnmount(() => {
 }
 .titles h3 {
   font-family: var(--font-display);
-  font-size: 15px;
+  font-size: var(--fs-body);
   line-height: 1.2;
   color: var(--ink);
   text-shadow: 0 1px 2px rgba(255, 255, 255, 0.55);
 }
 .titles p {
   margin-top: 0;
-  font-size: 11.5px;
+  font-size: var(--fs-label);
   letter-spacing: 0.06em;
   color: var(--ink-2);
   text-shadow: 0 1px 2px rgba(255, 255, 255, 0.55);
@@ -309,7 +309,7 @@ onBeforeUnmount(() => {
   align-items: center;
   gap: 6px;
   margin-bottom: 4px;
-  font-size: 11.5px;
+  font-size: var(--fs-label);
   letter-spacing: 0.06em;
   color: var(--ink-3);
   text-shadow: 0 1px 2px rgba(255, 255, 255, 0.55);
@@ -317,7 +317,7 @@ onBeforeUnmount(() => {
 .region-tag {
   flex: none;
   padding: 0 5px;
-  font-size: 10px;
+  font-size: var(--fs-micro);
   line-height: 1.6;
   letter-spacing: 0.12em;
   color: var(--rust);
@@ -348,7 +348,7 @@ onBeforeUnmount(() => {
 }
 .btn {
   padding: 1px 10px;
-  font-size: 12.5px;
+  font-size: var(--fs-sm);
   letter-spacing: 0.08em;
   color: var(--ink-2);
   border: 1px solid var(--rule-2);
@@ -372,7 +372,7 @@ onBeforeUnmount(() => {
 }
 .pos {
   margin-left: auto;
-  font-size: 11.5px;
+  font-size: var(--fs-label);
   letter-spacing: 0.12em;
   color: var(--ink-4);
 }

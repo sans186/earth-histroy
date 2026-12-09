@@ -364,7 +364,7 @@ watch(
   color: var(--ink);
 }
 .dim {
-  font-size: 12.5px;
+  font-size: var(--fs-sm);
   color: var(--ink-4);
 }
 .legend {
@@ -388,7 +388,7 @@ watch(
   display: flex;
   align-items: center;
   gap: 7px;
-  font-size: 12.5px;
+  font-size: var(--fs-sm);
   color: var(--ink-2);
 }
 .legend i {
@@ -428,7 +428,7 @@ watch(
   color: var(--ink);
 }
 .tip .s {
-  font-size: 12px;
+  font-size: var(--fs-label);
   color: var(--ink-3);
 }
 </style>

@@ -481,11 +481,11 @@ header .left {
   min-width: 0;
 }
 header h3 {
-  font-size: 20.5px;
+  font-size: var(--fs-h2);
   line-height: 1.3;
 }
 .alt {
-  font-size: 12.5px;
+  font-size: var(--fs-sm);
   color: var(--ink-3);
 }
 .close {
@@ -509,12 +509,12 @@ header h3 {
   display: flex;
   align-items: center;
   gap: 6px;
-  font-size: 13.5px;
+  font-size: var(--fs-sm);
   color: var(--ink-2);
 }
 .kv em {
   font-style: normal;
-  font-size: 11.5px;
+  font-size: var(--fs-label);
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--ink-4);
@@ -528,7 +528,7 @@ header h3 {
 .tabs button {
   flex: 1;
   padding: 8px 4px;
-  font-size: 13px;
+  font-size: var(--fs-sm);
   letter-spacing: 0.1em;
   color: var(--ink-3);
   border-bottom: 2px solid transparent;
@@ -546,7 +546,7 @@ header h3 {
   background: var(--card);
 }
 .tabs .n {
-  font-size: 11px;
+  font-size: var(--fs-label);
   color: var(--ink-4);
 }
 
@@ -565,7 +565,7 @@ header h3 {
 }
 .lead {
   padding: 12px 16px;
-  font-size: 13.5px;
+  font-size: var(--fs-sm);
   line-height: 1.85;
   color: var(--ink-2);
   border-bottom: 1px solid var(--rule);
@@ -573,7 +573,7 @@ header h3 {
 }
 .ongoing {
   padding: 10px 16px;
-  font-size: 12.5px;
+  font-size: var(--fs-sm);
   line-height: 1.75;
   color: var(--ink-2);
   background: color-mix(in srgb, var(--rust) 6%, transparent);
@@ -593,7 +593,7 @@ section h5 {
 }
 section h5 .years {
   margin-left: auto;
-  font-size: 11.5px;
+  font-size: var(--fs-label);
   color: var(--ink-4);
 }
 
@@ -618,11 +618,11 @@ section h5 .years {
   gap: 3px;
 }
 .strength .pn {
-  font-size: 12.5px;
+  font-size: var(--fs-sm);
   color: var(--ink-3);
 }
 .strength .pv {
-  font-size: 13.5px;
+  font-size: var(--fs-sm);
   line-height: 1.65;
   color: var(--ink);
 }
@@ -642,13 +642,13 @@ dl > div {
   gap: 10px;
 }
 dt {
-  font-size: 12px;
+  font-size: var(--fs-label);
   color: var(--ink-4);
   padding-top: 2px;
 }
 dd {
   margin: 0;
-  font-size: 13.5px;
+  font-size: var(--fs-sm);
   line-height: 1.7;
   color: var(--ink-2);
 }
@@ -659,7 +659,7 @@ dd {
   gap: 5px;
 }
 .tags span {
-  font-size: 12.5px;
+  font-size: var(--fs-sm);
   color: var(--ink-2);
   border: 1px solid var(--rule-2);
   padding: 1px 7px;
@@ -670,7 +670,7 @@ dd {
   height: 15px;
   display: grid;
   place-items: center;
-  font-size: 11px;
+  font-size: var(--fs-label);
   color: var(--card);
 }
 .badge.a {
@@ -680,7 +680,7 @@ dd {
   background: var(--rust);
 }
 .side .en {
-  font-size: 12.5px;
+  font-size: var(--fs-sm);
   color: var(--ink-4);
   margin-bottom: 6px;
 }
@@ -700,21 +700,21 @@ dd {
   border-left: 2px solid var(--rule-2);
 }
 .commanders .nm {
-  font-size: 13.5px;
+  font-size: var(--fs-sm);
   color: var(--ink);
 }
 .commanders .role {
-  font-size: 12px;
+  font-size: var(--fs-label);
   color: var(--ink-3);
 }
 .commanders .bio {
-  font-size: 12.5px;
+  font-size: var(--fs-sm);
   color: var(--ink-3);
   line-height: 1.6;
 }
 
 .phase .desc {
-  font-size: 13.5px;
+  font-size: var(--fs-sm);
   line-height: 1.7;
   color: var(--ink-2);
   margin-bottom: 6px;
@@ -733,7 +733,7 @@ dd {
   gap: 9px;
 }
 .battles .by {
-  font-size: 12px;
+  font-size: var(--fs-label);
   color: var(--ink-4);
   padding-top: 2px;
 }
@@ -743,20 +743,20 @@ dd {
   gap: 2px;
 }
 .bn {
-  font-size: 13.5px;
+  font-size: var(--fs-sm);
   color: var(--ink);
 }
 .bl {
-  font-size: 12px;
+  font-size: var(--fs-label);
   color: var(--ink-4);
 }
 .bd {
-  font-size: 12.5px;
+  font-size: var(--fs-sm);
   color: var(--ink-3);
   line-height: 1.6;
 }
 .bo {
-  font-size: 12px;
+  font-size: var(--fs-label);
   color: var(--rust);
 }
 
@@ -773,7 +773,7 @@ dd {
   border-bottom: 1px solid var(--rule);
 }
 .timeline .ty {
-  font-size: 12px;
+  font-size: var(--fs-label);
   color: var(--ink-4);
   padding-top: 2px;
 }
@@ -783,22 +783,22 @@ dd {
   gap: 3px;
 }
 .te {
-  font-size: 13px;
+  font-size: var(--fs-sm);
   color: var(--ink);
 }
 .tt {
-  font-size: 11px;
+  font-size: var(--fs-label);
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--ink-4);
 }
 .td {
-  font-size: 13px;
+  font-size: var(--fs-sm);
   line-height: 1.65;
   color: var(--ink-2);
 }
 .ti {
-  font-size: 12.5px;
+  font-size: var(--fs-sm);
   line-height: 1.6;
   color: var(--ink-3);
 }
@@ -830,7 +830,7 @@ footer .ghost {
   text-align: center;
   text-decoration: none;
   border: 1px solid var(--rule-2);
-  font-size: 13px;
+  font-size: var(--fs-sm);
   color: var(--ink-2);
 }
 footer .ghost:hover {
@@ -852,7 +852,7 @@ footer .ghost:hover {
   cursor: not-allowed;
 }
 .nohint {
-  font-size: 12px;
+  font-size: var(--fs-label);
   color: var(--ink-4);
 }
 </style>

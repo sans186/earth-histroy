@@ -90,7 +90,7 @@ function openTab(next: Tab) {
 .tabs button {
   flex: 1;
   padding: 9px 0;
-  font-size: 12.5px;
+  font-size: var(--fs-sm);
   letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--ink-3);

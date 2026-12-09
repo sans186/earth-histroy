@@ -205,7 +205,7 @@ function eraColor(person: PersonIndexItem): string {
 }
 .sorts button {
   padding: 3px 8px;
-  font-size: 12px;
+  font-size: var(--fs-label);
   color: var(--ink-3);
   border-right: 1px solid var(--rule);
 }
@@ -220,7 +220,7 @@ function eraColor(person: PersonIndexItem): string {
   display: flex;
   align-items: center;
   gap: 5px;
-  font-size: 12px;
+  font-size: var(--fs-label);
   color: var(--ink-3);
   cursor: pointer;
 }
@@ -234,7 +234,7 @@ function eraColor(person: PersonIndexItem): string {
   gap: 4px;
 }
 .eras button {
-  font-size: 12px;
+  font-size: var(--fs-label);
   padding: 2px 7px;
   color: var(--ink-3);
   border: 1px solid var(--rule);
@@ -287,7 +287,7 @@ function eraColor(person: PersonIndexItem): string {
 }
 .name {
   font-family: var(--font-display);
-  font-size: 13.5px;
+  font-size: var(--fs-sm);
   line-height: 1.4;
   color: var(--ink);
   overflow: hidden;
@@ -297,14 +297,14 @@ function eraColor(person: PersonIndexItem): string {
 .span {
   margin-left: auto;
   flex: none;
-  font-size: 11.5px;
+  font-size: var(--fs-label);
   color: var(--ink-4);
 }
 .meta {
   display: flex;
   align-items: baseline;
   gap: 8px;
-  font-size: 12px;
+  font-size: var(--fs-label);
   color: var(--ink-3);
 }
 .nat {
@@ -333,7 +333,7 @@ function eraColor(person: PersonIndexItem): string {
   justify-content: space-between;
   padding: 8px 18px;
   border-top: 1px solid var(--rule-2);
-  font-size: 11.5px;
+  font-size: var(--fs-label);
   letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--ink-4);
