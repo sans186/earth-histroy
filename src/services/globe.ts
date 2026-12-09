@@ -1350,8 +1350,11 @@ class GlobeEngine {
       return Promise.resolve();
     }
 
-    // Close in proportionally to the leg, so a short hop is not shot from orbit.
-    const destinationHeight = to.height ?? clamp(profile.d * 0.8 + 50_000, 80_000, 1_200_000);
+    // Close in proportionally to the leg, so a short hop is not shot from orbit
+    // and a long one still fits both ends in frame. The step's own height is not
+    // used here: a fixed altitude flattened exactly the difference between a city
+    // hop and an ocean crossing.
+    const destinationHeight = clamp(profile.d * 0.8 + 50_000, 80_000, 1_200_000);
 
     return new Promise<void>((resolve) => {
       let done = false;

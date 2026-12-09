@@ -239,7 +239,7 @@ function onStageReady() {
       storyHandoffPending = false;
       playerRef.value?.finishTransition();
     } else {
-      void flyTo(storyStep.value.lon, storyStep.value.lat, storyStep.value.height ?? 1_200_000);
+      void flyTo(storyStep.value.lon, storyStep.value.lat, storyStepHeight(storyStep.value));
       showStoryRegion(storyStep.value);
     }
   }
@@ -325,6 +325,33 @@ function openStory(next: Story = STORIES[0]) {
   if (ui.stage === '3d') globe.setCameraInertia(false);
 }
 
+/** Ground distance in metres between two steps, for the camera height. */
+function stepDistanceMeters(a: StoryStep, b: StoryStep): number {
+  const rad = Math.PI / 180;
+  const dLat = (b.lat - a.lat) * rad;
+  const dLon = (b.lon - a.lon) * rad;
+  const h =
+    Math.sin(dLat / 2) ** 2 +
+    Math.cos(a.lat * rad) * Math.cos(b.lat * rad) * Math.sin(dLon / 2) ** 2;
+  return 6_371_000 * 2 * Math.atan2(Math.sqrt(h), Math.sqrt(1 - h));
+}
+
+/**
+ * Camera height for a hop, scaled to the leg.
+ *
+ * A fixed height per step meant a 200 km hop and an 8,000 km hop were shot from
+ * the same altitude: the short one lost the route line, the long one showed a
+ * speck of globe. Height now follows the distance, floored and capped so the
+ * camera never grazes the ground or leaves the atmosphere.
+ */
+function storyStepHeight(step: StoryStep): number {
+  const steps = story.value.steps;
+  const index = steps.indexOf(step);
+  const prev = index > 0 ? steps[index - 1] : undefined;
+  if (!prev) return step.height ?? 1_200_000;
+  return Math.min(1_200_000, Math.max(80_000, stepDistanceMeters(prev, step) * 0.8 + 50_000));
+}
+
 /** Highlight the story step's region in whichever renderer is mounted. */
 function showStoryRegion(step: StoryStep) {
   if (ui.stage === '3d') globe.showStoryRegion(step);
@@ -349,7 +376,7 @@ async function onStoryStep(step: StoryStep) {
     showStoryRegion(step);
     return;
   }
-  await flyTo(step.lon, step.lat, step.height ?? 1_200_000);
+  await flyTo(step.lon, step.lat, storyStepHeight(step));
   // The story may have closed or moved on while the camera was flying.
   if (!storyOpen.value || storyStep.value !== step) return;
   showStoryRegion(step);
