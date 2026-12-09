@@ -5,6 +5,7 @@ import { isOngoingWar, warProvenance } from '@/lib/provenance';
 import { wikiSearchUrl } from '@/lib/wiki';
 import type { MessageKey } from '@/lib/i18n';
 import { battlePlace, battleResult, battleYear } from '@/services/war-data';
+import { useTimelineStore } from '@/stores/timeline';
 import { useUiStore } from '@/stores/ui';
 import { useWarsStore } from '@/stores/wars';
 import type { WarPhase, WarSide } from '@/types';
@@ -14,6 +15,7 @@ const emit = defineEmits<{ close: []; flyToTheatre: [string] }>();
 
 const ui = useUiStore();
 const wars = useWarsStore();
+const timeline = useTimelineStore();
 
 type Tab = 'overview' | 'sides' | 'process' | 'timeline';
 const tab = ref<Tab>('overview');
@@ -226,6 +228,22 @@ const hasTheatre = computed(() => {
   return id ? Boolean(wars.locations[id]) : false;
 });
 
+/**
+ * Move the clock to the war before handing off to the camera.
+ *
+ * The button used to only fly, so the globe kept drawing the polities and
+ * events of the previously selected year: the camera arrived at a theatre
+ * shown in the wrong century. `startYear` is the war's own start, profiles
+ * without one fall back to their first dated battle, and a war with neither
+ * date only flies. `setYear` is the store's plain jump, not the scrub path.
+ */
+function flyToTheatre() {
+  const firstBattle = wars.battles.find((battle) => battle.year !== null);
+  const year = war.value?.startYear ?? firstBattle?.year ?? null;
+  if (year !== null) timeline.setYear(year);
+  emit('flyToTheatre', wars.selectedId ?? '');
+}
+
 const tabs: { id: Tab; key: 'war.tab.overview' | 'war.tab.sides' | 'war.tab.process' | 'war.tab.timeline'; count: number }[] = [
   { id: 'overview', key: 'war.tab.overview', count: 0 },
   { id: 'sides', key: 'war.tab.sides', count: 0 },
@@ -409,7 +427,7 @@ const tabCounts = computed<Record<Tab, number>>(() => ({
     </div>
 
     <footer>
-      <button class="primary" :disabled="!hasTheatre" @click="emit('flyToTheatre', wars.selectedId ?? '')">
+      <button class="primary" :disabled="!hasTheatre" @click="flyToTheatre">
         {{ ui.t('war.fly') }}
       </button>
       <span v-if="!hasTheatre" class="nohint">{{ ui.t('war.noTheatre') }}</span>
