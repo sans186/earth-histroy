@@ -10,8 +10,8 @@ export const ANCIENT_STORIES: Story[] = [
     id: 'mesopotamia',
     title: '美索不达米亚：城邦与法典',
     titleEn: 'Mesopotamia: Cities and Law',
-    subtitle: '从楔形文字到汉谟拉比法典，两河城邦奠定了城市、文字与法律的原型',
-    subtitleEn: 'From cuneiform to the Code of Hammurabi, the Tigris and Euphrates gave shape to cities, writing and law',
+    subtitle: '底格里斯河与幼发拉底河之间的城邦，发明了楔形文字、成文法典与最早的城市生活',
+    subtitleEn: 'The city-states between the Tigris and Euphrates invented cuneiform, written law and the earliest urban life',
     steps: [
       {
         year: -3100,
@@ -52,7 +52,7 @@ export const ANCIENT_STORIES: Story[] = [
         titleEn: 'Babylon',
         route: 'land',
         caption:
-          '约公元前 1750 年，巴比伦国王汉谟拉比结束对两河南部的征战，颁布一部刻于玄武岩石碑上的法典。石碑上部为沙马什授法的浮雕，下部列约二百八十条判例，涵盖契约、租佃、婚姻与伤害赔偿。法典区分自由民、平民与奴隶，条文更接近王室裁决的汇编，而非现代意义上的成文法。',
+          '约公元前 1750 年，巴比伦国王汉谟拉比结束对两河南部的征战，颁布一部刻于玄武岩石碑上的法典。下部列约二百八十条判例，涵盖契约、租佃、婚姻与伤害赔偿。法典区分自由民、平民与奴隶，条文更接近王室裁决的汇编，而非现代意义上的成文法。',
         captionEn:
           'Around 1750 BCE Hammurabi of Babylon issued his laws on a basalt stele, some 282 cases covering contracts, tenancy, marriage and injury. The text separated free citizens, commoners and slaves, and presented royal decisions as precedent.',
         radiusKm: 200,
@@ -102,14 +102,74 @@ export const ANCIENT_STORIES: Story[] = [
           'Around 200 CE Ctesiphon stood on the Tigris opposite Seleucia as a principal Parthian capital. The court wintered here while caravans from the Persian Gulf and Syria exchanged grain and silk.',
         duration: 4300,
       },
+      {
+        year: 224,
+        lon: 44.58,
+        lat: 33.09,
+        height: 1000000,
+        title: '泰西封',
+        titleEn: 'Ctesiphon',
+        route: 'land',
+        caption:
+          '224 年，萨珊王朝的阿尔达希尔一世击败帕提亚末代君主，接管两河流域，定都泰西封。萨珊以琐罗亚斯德教为国教，重建官僚与税制，与罗马和拜占庭长期对峙。美索不达米亚再度成为帝国核心，灌溉与城市继续繁荣。',
+        captionEn:
+          'In 224 Ardashir I of the Sasanians defeated the last Parthian king and took over Mesopotamia, making Ctesiphon his capital. With Zoroastrianism as state religion, the Sasanians rebuilt bureaucracy and taxation and confronted Rome and Byzantium for centuries, while Mesopotamian cities and irrigation flourished.',
+        radiusKm: 220,
+        duration: 4400,
+      },
+      {
+        year: 651,
+        lon: 44.58,
+        lat: 33.09,
+        height: 1000000,
+        title: '阿拉伯征服',
+        titleEn: 'The Arab Conquest',
+        route: 'land',
+        caption:
+          '651 年，萨珊末代君主伊嗣俟三世在木鹿被杀，阿拉伯军队控制两河流域与波斯高原。伊斯兰教与阿拉伯语逐渐取代旧有的宗教与行政传统，泰西封衰落，库法与巴士拉成为新的政治中心。',
+        captionEn:
+          'In 651 the last Sasanian king was killed near Merv and Arab armies took Mesopotamia and the Iranian plateau. Islam and Arabic gradually displaced older religious and administrative traditions; Ctesiphon declined while Kufa and Basra became new centres of power.',
+        radiusKm: 260,
+        duration: 4400,
+      },
+      {
+        year: 762,
+        lon: 44.36,
+        lat: 33.31,
+        height: 1000000,
+        title: '巴格达',
+        titleEn: 'Baghdad',
+        route: 'land',
+        caption:
+          '762 年，阿拔斯王朝的曼苏尔在底格里斯河畔营建巴格达，以圆形城墙环绕的城市作为新都。宫廷汇集波斯、希腊与印度的学者，译经运动与商业使这里成为伊斯兰世界的行政与学术中心。',
+        captionEn:
+          'In 762 the Abbasid caliph al-Mansur founded Baghdad on the Tigris as a round-walled capital. Its court gathered Persian, Greek and Indian scholars; translation, commerce and administration made it the intellectual and political centre of the Islamic world.',
+        radiusKm: 250,
+        duration: 4400,
+      },
+      {
+        year: 1258,
+        lon: 44.36,
+        lat: 33.31,
+        height: 1000000,
+        title: '巴格达陷落',
+        titleEn: 'The Fall of Baghdad',
+        route: 'land',
+        caption:
+          '1258 年，蒙古军队攻陷巴格达，阿拔斯哈里发被杀，城市遭到大规模破坏，灌溉系统长期荒废。此后两河流域在伊儿汗国与奥斯曼之间辗转，人口与农业再未恢复到阿拔斯时期的水平。',
+        captionEn:
+          'In 1258 Mongol armies sacked Baghdad and killed the Abbasid caliph; the city was devastated and its irrigation neglected for generations. Mesopotamia passed between the Ilkhanate and the Ottomans and never regained the population and agriculture of the Abbasid age.',
+        radiusKm: 250,
+        duration: 4400,
+      },
     ],
   },
   {
     id: 'ancient-egypt',
     title: '古埃及：尼罗河三千年',
     titleEn: 'Ancient Egypt: Three Thousand Years on the Nile',
-    subtitle: '从统一王国到克娄巴特拉，尼罗河滋养了延续三千年的王朝',
-    subtitleEn: 'From the first unified kingdom to Cleopatra, the Nile sustained three thousand years of dynasties',
+    subtitle: '尼罗河的定期泛滥养活了法老的国家，金字塔、象形文字与来世信仰延续了三千年',
+    subtitleEn: 'The annual flood of the Nile fed the pharaohs state, and pyramids, hieroglyphs and beliefs in the afterlife lasted three thousand years',
     steps: [
       {
         year: -3100,
@@ -165,7 +225,7 @@ export const ANCIENT_STORIES: Story[] = [
         titleEn: 'Amarna',
         route: 'land',
         caption:
-          '约公元前 1350 年，法老阿肯那顿在底比斯以北营建新都阿赫塔顿，即今阿玛尔纳，独尊太阳圆盘阿吞。宫廷艺术一改旧例，人物形象趋向写实，王室档案以外交文书与周边王国往来。改革触动了阿蒙神庙的利益，其继任者图坦卡蒙在位时迁回底比斯，旧信仰逐步恢复。',
+          '约公元前 1350 年，法老阿肯那顿在底比斯以北营建新都阿赫塔顿，即今阿玛尔纳，独尊太阳圆盘阿吞。宫廷艺术转向写实，王室档案以阿玛尔纳文书与周边王国往来。改革触动了阿蒙神庙的利益，继任者图坦卡蒙迁回底比斯，旧信仰逐步恢复。',
         captionEn:
           'Around 1350 BCE Akhenaten built a new capital at Amarna and promoted the worship of the sun disk Aten. Its archives preserve diplomatic letters, while the court style broke with earlier conventions; the move was reversed soon after his death.',
         radiusKm: 200,
@@ -201,14 +261,74 @@ export const ANCIENT_STORIES: Story[] = [
         radiusKm: 220,
         duration: 4700,
       },
+      {
+        year: 1798,
+        lon: 29.92,
+        lat: 31.2,
+        height: 1000000,
+        title: '亚历山大港',
+        titleEn: 'Alexandria',
+        route: 'land',
+        caption:
+          '1798 年，拿破仑率军登陆埃及，随行学者对遗迹进行系统测绘与记录，罗塞塔石碑被发现。这次远征唤起了欧洲对古埃及的兴趣，也把埃及卷入近代殖民竞争。',
+        captionEn:
+          'In 1798 Napoleon landed in Egypt with a corps of scholars who surveyed and recorded the monuments and found the Rosetta Stone. The expedition aroused European fascination with ancient Egypt and drew the country into modern imperial rivalry.',
+        radiusKm: 220,
+        duration: 4400,
+      },
+      {
+        year: 1822,
+        lon: 2.35,
+        lat: 48.86,
+        height: 1000000,
+        title: '巴黎',
+        titleEn: 'Paris',
+        route: 'land',
+        caption:
+          '1822 年，商博良公布罗塞塔石碑的破译成果，埃及象形文字重新可读。此后碑铭学与考古学迅速发展，法老时代的历史从传说变为可考的证据。',
+        captionEn:
+          'In 1822 Champollion announced his decipherment of the Rosetta Stone, making hieroglyphs readable again. Epigraphy and archaeology advanced quickly and the history of the pharaohs passed from legend into documented evidence.',
+        radiusKm: 200,
+        duration: 4400,
+      },
+      {
+        year: 1869,
+        lon: 32.55,
+        lat: 29.97,
+        height: 1000000,
+        title: '苏伊士',
+        titleEn: 'Suez',
+        route: 'land',
+        caption:
+          '1869 年，苏伊士运河通航，地中海与红海被直接连通。运河使埃及成为全球航运枢纽，也加深了欧洲列强的财政与政治干预，最终导致英国占领。',
+        captionEn:
+          'In 1869 the Suez Canal opened, linking the Mediterranean directly to the Red Sea. Egypt became a hub of world shipping, which deepened European financial and political intervention and ended in British occupation.',
+        radiusKm: 220,
+        duration: 4400,
+      },
+      {
+        year: 1922,
+        lon: 32.6,
+        lat: 25.74,
+        height: 1000000,
+        title: '帝王谷',
+        titleEn: 'The Valley of the Kings',
+        route: 'land',
+        caption:
+          '1922 年，卡特在帝王谷发现图坦卡蒙墓，随葬品保存完好，成为埃及学最著名的发现。此后埃及民族主义增强，文物归属与考古伦理成为长期争议。',
+        captionEn:
+          'In 1922 Howard Carter found the tomb of Tutankhamun in the Valley of the Kings with its burial goods intact, the most famous discovery of Egyptology. Egyptian nationalism soon sharpened disputes over antiquities and archaeological ethics.',
+        radiusKm: 200,
+        duration: 4400,
+      },
     ],
   },
   {
     id: 'persian-empire',
     title: '波斯帝国：从居鲁士到大流士',
     titleEn: 'The Persian Empire: Cyrus to Darius',
-    subtitle: '居鲁士与大流士用行省、御道和宽容统治，把三大洲连成一个帝国',
-    subtitleEn: 'Cyrus and Darius bound three continents with satrapies, roads and toleration',
+    subtitle: '居鲁士建立阿契美尼德帝国，以行省、驿道与宽容统治连接起从爱琴海到印度河的广阔疆域',
+    subtitleEn: 'Cyrus founded the Achaemenid empire and governed a vast realm from the Aegean to the Indus through provinces, roads and toleration',
     steps: [
       {
         year: -550,
@@ -299,14 +419,74 @@ export const ANCIENT_STORIES: Story[] = [
         radiusKm: 220,
         duration: 4500,
       },
+      {
+        year: -323,
+        lon: 44.42,
+        lat: 32.54,
+        height: 1000000,
+        title: '巴比伦',
+        titleEn: 'Babylon',
+        route: 'land',
+        caption:
+          '公元前 323 年，亚历山大在巴比伦去世，部将争夺遗产，波斯与两河流域落入塞琉古王朝。希腊化城市与移民带来新的语言与制度，琐罗亚斯德教传统则在乡间延续。',
+        captionEn:
+          'In 323 BCE Alexander died at Babylon and his generals divided the conquests; Persia and Mesopotamia passed to the Seleucids. Greek cities and settlers brought new language and institutions, while Zoroastrian traditions survived in the countryside.',
+        radiusKm: 240,
+        duration: 4400,
+      },
+      {
+        year: -247,
+        lon: 58.19,
+        lat: 37.95,
+        height: 1000000,
+        title: '尼萨',
+        titleEn: 'Nisa',
+        route: 'land',
+        caption:
+          '约公元前 247 年，帕提亚人在阿尔沙克率领下脱离塞琉古统治，建立帕提亚帝国。帕提亚以骑兵与东西商路著称，长期与罗马争夺亚美尼亚与两河流域，成为波斯传统的继承者。',
+        captionEn:
+          'Around 247 BCE the Parthians under Arsaces broke away from the Seleucids and founded their empire. Noted for cavalry and the east-west caravan routes, they contested Armenia and Mesopotamia with Rome for centuries and claimed the Persian heritage.',
+        radiusKm: 240,
+        duration: 4400,
+      },
+      {
+        year: 224,
+        lon: 44.58,
+        lat: 33.09,
+        height: 1000000,
+        title: '泰西封',
+        titleEn: 'Ctesiphon',
+        route: 'land',
+        caption:
+          '224 年，阿尔达希尔一世击败帕提亚末代君主，建立萨珊王朝，重振波斯帝国的行政与宗教传统。萨珊以琐罗亚斯德教为国教，与罗马和拜占庭长期战争，直到 651 年被阿拉伯人征服。',
+        captionEn:
+          'In 224 Ardashir I defeated the last Parthian king and founded the Sasanian dynasty, restoring imperial administration and religion. With Zoroastrianism as state faith, the Sasanians fought Rome and Byzantium until the Arab conquest of 651.',
+        radiusKm: 240,
+        duration: 4400,
+      },
+      {
+        year: 651,
+        lon: 61.83,
+        lat: 37.66,
+        height: 1000000,
+        title: '木鹿',
+        titleEn: 'Merv',
+        route: 'land',
+        caption:
+          '651 年，萨珊末代君主伊嗣俟三世在木鹿附近被杀，阿拉伯军队完成对波斯的征服。琐罗亚斯德教徒逐渐改宗或迁徙，波斯语与伊斯兰文化融合，形成此后伊朗的文化底色。',
+        captionEn:
+          'In 651 the last Sasanian king was killed near Merv and Arab armies completed the conquest of Persia. Zoroastrians gradually converted or emigrated, and Persian language and Islamic culture fused into the foundation of later Iranian identity.',
+        radiusKm: 240,
+        duration: 4400,
+      },
     ],
   },
   {
     id: 'rome',
     title: '罗马：从共和国到帝国',
     titleEn: 'Rome: Republic to Empire',
-    subtitle: '共和制度、军团与道路，让一个台伯河城邦成长为地中海霸主',
-    subtitleEn: 'Republican institutions, legions and roads turned a Tiber town into the master of the Mediterranean',
+    subtitle: '从台伯河畔的城邦到横跨地中海的帝国，罗马的法律、道路与公民观念影响了此后两千年',
+    subtitleEn: 'From a city on the Tiber to an empire around the Mediterranean, Roman law, roads and citizenship shaped the next two thousand years',
     steps: [
       {
         year: -509,
@@ -363,7 +543,7 @@ export const ANCIENT_STORIES: Story[] = [
         caption:
           '117 年，图拉真去世时罗马帝国版图达到极盛，以弗所是亚细亚行省的首府与港口。城市位于卡伊斯特河口，商路连接爱琴海与内陆，神庙、剧场与图书馆相继营建。以弗所向罗马输送税收与粮食，也是行省总督审理案件、发布政令的所在地。',
         captionEn:
-          'By 117, the year of Trajan\'s death, Ephesus was the capital and port of the province of Asia. Its harbour linked the Aegean to inland roads, and the city served as the seat of the governor, courts and tax collection.',
+          "By 117, the year of Trajan\'s death, Ephesus was the capital and port of the province of Asia. Its harbour linked the Aegean to inland roads, and the city served as the seat of the governor, courts and tax collection.",
         radiusKm: 200,
         duration: 4500,
       },
@@ -393,9 +573,69 @@ export const ANCIENT_STORIES: Story[] = [
         caption:
           '476 年，日耳曼将领奥多亚塞在拉文纳废黜末代西罗马皇帝罗慕路斯，将帝国徽章送往君士坦丁堡。拉文纳自 402 年起为西部宫廷驻地，城内教堂与镶嵌画多营建于这一时期。西罗马帝国名义上终结，东罗马仍自称罗马帝国，意大利由奥多亚塞统治。',
         captionEn:
-          'In 476 Odoacer deposed Romulus, the last western emperor, at Ravenna and sent the imperial insignia to Constantinople. Ravenna had housed the western court since 402, and its churches and mosaics date from this period; Odoacer ruled Italy in the emperor\'s name.',
+          "In 476 Odoacer deposed Romulus, the last western emperor, at Ravenna and sent the imperial insignia to Constantinople. Ravenna had housed the western court since 402, and its churches and mosaics date from this period; Odoacer ruled Italy in the emperor\'s name.",
         radiusKm: 200,
         duration: 4500,
+      },
+      {
+        year: 800,
+        lon: 41.9,
+        lat: 12.45,
+        height: 1000000,
+        title: '罗马加冕',
+        titleEn: 'Imperial Coronation',
+        route: 'land',
+        caption:
+          '800 年，教皇利奥三世在罗马为查理曼加冕为「罗马人的皇帝」，西罗马帝国灭亡三百余年后帝号在法兰克人手中复兴。这一仪式确立了中世纪教权与皇权相互授予的格局。',
+        captionEn:
+          'In 800 Pope Leo III crowned Charlemagne emperor of the Romans in Rome, reviving the imperial title among the Franks three centuries after the western empire fell. The ceremony set the medieval pattern of papacy and empire conferring legitimacy on each other.',
+        radiusKm: 240,
+        duration: 4400,
+      },
+      {
+        year: 962,
+        lon: 41.9,
+        lat: 12.45,
+        height: 1000000,
+        title: '奥托加冕',
+        titleEn: 'Otto Crowned',
+        route: 'land',
+        caption:
+          '962 年，奥托一世在罗马加冕，神圣罗马帝国由此成形。帝国名义上继承罗马，实际是德意志王权与意大利城邦的松散联合，长期与教廷争夺任命权，直到 1806 年解体。',
+        captionEn:
+          'In 962 Otto I was crowned in Rome, giving shape to the Holy Roman Empire. Nominally the heir of Rome, it was a loose union of German kingship and Italian city-states that fought the papacy over appointments until its dissolution in 1806.',
+        radiusKm: 240,
+        duration: 4400,
+      },
+      {
+        year: 1453,
+        lon: 28.98,
+        lat: 41.01,
+        height: 1000000,
+        title: '君士坦丁堡陷落',
+        titleEn: 'Fall of Constantinople',
+        route: 'land',
+        caption:
+          '1453 年，奥斯曼军队攻陷君士坦丁堡，东罗马帝国终结。大批学者与手稿流入意大利，助推文艺复兴。罗马的法统至此彻底断绝，拜占庭遗产由东正教世界与俄国继承。',
+        captionEn:
+          'In 1453 Ottoman armies took Constantinople and ended the eastern Roman Empire. Scholars and manuscripts fled to Italy and fed the Renaissance; the Roman succession was broken for good and the Byzantine heritage passed to the Orthodox world and Russia.',
+        radiusKm: 260,
+        duration: 4400,
+      },
+      {
+        year: 1806,
+        lon: 16.37,
+        lat: 48.21,
+        height: 1000000,
+        title: '维也纳',
+        titleEn: 'Vienna',
+        route: 'land',
+        caption:
+          '1806 年，拿破仑迫使弗朗茨二世放弃神圣罗马皇帝称号，帝国正式解散。罗马的制度与符号此后被民族国家与教会重新诠释，成为欧洲政治想象的长期来源。',
+        captionEn:
+          'In 1806 Napoleon forced Francis II to renounce the imperial title and the Holy Roman Empire dissolved. Its institutions and symbols were reinterpreted by nation-states and churches and remained a lasting source of European political imagination.',
+        radiusKm: 220,
+        duration: 4400,
       },
     ],
   },
@@ -403,8 +643,8 @@ export const ANCIENT_STORIES: Story[] = [
     id: 'india-classical',
     title: '印度：孔雀与笈多',
     titleEn: 'India: Maurya and Gupta',
-    subtitle: '阿育王以佛法治国，笈多王朝迎来科学与艺术的复兴',
-    subtitleEn: 'Ashoka ruled through dharma, and the Guptas presided over a revival of science and art',
+    subtitle: '孔雀王朝、笈多王朝与佛教、印度教的兴盛，塑造了南亚次大陆的宗教与政治传统',
+    subtitleEn: 'The Mauryan and Gupta empires and the rise of Buddhism and Hinduism shaped the religious and political traditions of South Asia',
     steps: [
       {
         year: -322,
@@ -496,14 +736,74 @@ export const ANCIENT_STORIES: Story[] = [
         radiusKm: 180,
         duration: 4600,
       },
+      {
+        year: 647,
+        lon: 79.92,
+        lat: 26.83,
+        height: 1000000,
+        title: '曲女城',
+        titleEn: 'Kannauj',
+        route: 'land',
+        caption:
+          '647 年，戒日王去世，北印度短暂的统一瓦解，地方王朝并立。此后数百年间次大陆缺乏强大中央政权，宗教与商业城市在分裂中各自发展。',
+        captionEn:
+          'In 647 King Harsha died and the brief unity of northern India dissolved into rival regional dynasties. For centuries the subcontinent lacked a strong central power, and religious and commercial cities developed separately amid fragmentation.',
+        radiusKm: 220,
+        duration: 4400,
+      },
+      {
+        year: 1206,
+        lon: 77.21,
+        lat: 28.61,
+        height: 1000000,
+        title: '德里',
+        titleEn: 'Delhi',
+        route: 'land',
+        caption:
+          '1206 年，古尔王朝的将领在德里建立苏丹国，伊斯兰政权首次长期统治北印度。德里苏丹国引入新的行政与建筑传统，与印度教地方社会长期共存，冲突与融合并存。',
+        captionEn:
+          'In 1206 a Ghurid commander founded a sultanate at Delhi, the first lasting Islamic rule over northern India. The Delhi Sultanate brought new administration and architecture and coexisted with Hindu local society in a mix of conflict and fusion.',
+        radiusKm: 240,
+        duration: 4400,
+      },
+      {
+        year: 1526,
+        lon: 76.97,
+        lat: 29.39,
+        height: 1000000,
+        title: '帕尼帕特',
+        titleEn: 'Panipat',
+        route: 'land',
+        caption:
+          '1526 年，巴布尔在帕尼帕特击败德里苏丹，建立莫卧儿帝国。莫卧儿以波斯式宫廷与行政整合北印度，阿克巴时期推行宗教宽容与曼萨布达尔制度，帝国进入鼎盛。',
+        captionEn:
+          'In 1526 Babur defeated the Delhi Sultan at Panipat and founded the Mughal Empire. Persianate court culture and administration integrated northern India, and under Akbar religious tolerance and the mansabdari system brought the empire to its height.',
+        radiusKm: 240,
+        duration: 4400,
+      },
+      {
+        year: 1757,
+        lon: 88.25,
+        lat: 23.8,
+        height: 1000000,
+        title: '普拉西',
+        titleEn: 'Plassey',
+        route: 'land',
+        caption:
+          '1757 年，英国东印度公司在普拉西击败孟加拉统治者，取得征税权。此后公司逐步扩张为殖民政权，印度古典时代的政治秩序被殖民统治取代，直到 1947 年独立。',
+        captionEn:
+          'In 1757 the British East India Company defeated the ruler of Bengal at Plassey and won the right to collect revenue. The company expanded into a colonial state, replacing the political order of classical India until independence in 1947.',
+        radiusKm: 240,
+        duration: 4400,
+      },
     ],
   },
   {
     id: 'buddhist-path',
     title: '佛教之路',
     titleEn: 'The Buddhist Path',
-    subtitle: '从鹿野苑到奈良，佛教沿商路与译经网络传遍亚洲',
-    subtitleEn: 'From Sarnath to Nara, Buddhism travelled along trade routes and translation networks across Asia',
+    subtitle: '从鹿野苑的初转到那烂陀的经院，佛教沿商路与朝圣路线从印度传播到中亚、中国与日本',
+    subtitleEn: 'From the first sermon at Sarnath to the schools of Nalanda, Buddhism travelled trade and pilgrimage routes from India to Central Asia, China and Japan',
     steps: [
       {
         year: -528,
@@ -576,7 +876,7 @@ export const ANCIENT_STORIES: Story[] = [
         caption:
           '645 年，玄奘自印度归国，携回佛经数百部，抵达长安，受到唐太宗接见。他先后在弘福寺与大慈恩寺主持译场，译出《瑜伽师地论》等经论，并口述《大唐西域记》。长安汇集各地僧人，成为东亚佛典翻译与传播的中心。',
         captionEn:
-          'In 645 Xuanzang returned to Chang\'an with hundreds of Buddhist texts and was received by Emperor Taizong. He directed translation teams at Hongfu and Daci\'en temples and dictated a record of his travels, making the city a centre of Buddhist scholarship in East Asia.',
+          "In 645 Xuanzang returned to Chang\'an with hundreds of Buddhist texts and was received by Emperor Taizong. He directed translation teams at Hongfu and Daci\'en temples and dictated a record of his travels, making the city a centre of Buddhist scholarship in East Asia.",
         radiusKm: 220,
         duration: 4700,
       },
@@ -594,6 +894,66 @@ export const ANCIENT_STORIES: Story[] = [
           'In 752 the Great Buddha of Todaiji was consecrated at Nara in a ceremony attended by the retired emperor and monks from abroad. The bronze image was cast with state support, and the capital gathered clergy from Tang China, Silla and India.',
         radiusKm: 200,
         duration: 4700,
+      },
+      {
+        year: 845,
+        lon: 108.94,
+        lat: 34.34,
+        height: 1000000,
+        title: '长安',
+        titleEn: 'Changan',
+        route: 'land',
+        caption:
+          '845 年，唐武宗下令灭佛，拆毁寺院、没收寺产、勒令僧尼还俗，佛教在中国遭受重创。此后禅宗与净土宗因不依赖寺院经济而延续，佛教转向更民间化的形态。',
+        captionEn:
+          'In 845 Emperor Wuzong of Tang ordered the suppression of Buddhism, destroying monasteries, seizing property and laicising monks and nuns. Chan and Pure Land survived because they depended less on monastic wealth, and Buddhism turned more popular in form.',
+        radiusKm: 240,
+        duration: 4400,
+      },
+      {
+        year: 1203,
+        lon: 85.44,
+        lat: 25.13,
+        height: 1000000,
+        title: '那烂陀',
+        titleEn: 'Nalanda',
+        route: 'land',
+        caption:
+          '1203 年，突厥军队焚毁那烂陀寺，藏书与僧团遭到毁灭性打击。印度佛教的学术中心就此消失，僧侣流亡尼泊尔、西藏与东南亚，佛教在印度本土衰落。',
+        captionEn:
+          'In 1203 Turkic troops burned Nalanda, destroying its libraries and monastic community. India lost its great Buddhist seat of learning; monks fled to Nepal, Tibet and Southeast Asia and Buddhism declined in the land of its birth.',
+        radiusKm: 240,
+        duration: 4400,
+      },
+      {
+        year: 1891,
+        lon: 79.86,
+        lat: 6.93,
+        height: 1000000,
+        title: '科伦坡',
+        titleEn: 'Colombo',
+        route: 'land',
+        caption:
+          '1891 年，达摩波罗在科伦坡创立摩诃菩提会，推动佛教复兴与圣地修复。此后亚洲各地的佛教组织走向现代形态，参与反殖民与民族主义运动。',
+        captionEn:
+          'In 1891 Anagarika Dharmapala founded the Maha Bodhi Society in Colombo to revive Buddhism and restore its holy sites. Buddhist organisations across Asia then took modern form and joined anti-colonial and nationalist movements.',
+        radiusKm: 220,
+        duration: 4400,
+      },
+      {
+        year: 1956,
+        lon: 79.09,
+        lat: 21.15,
+        height: 1000000,
+        title: '那格浦尔',
+        titleEn: 'Nagpur',
+        route: 'land',
+        caption:
+          '1956 年，安贝德卡在那格浦尔率数十万贱民改宗佛教，抗议种姓制度。这次改宗使佛教在印度重新获得规模，也把佛教与社会正义运动联系起来。',
+        captionEn:
+          'In 1956 B. R. Ambedkar led hundreds of thousands of Dalits in converting to Buddhism at Nagpur in protest against caste. The conversion restored Buddhism as a mass presence in India and tied it to movements for social justice.',
+        radiusKm: 220,
+        duration: 4400,
       },
     ],
   },

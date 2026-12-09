@@ -112,7 +112,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown));
                 <span class="years">{{ spanOf(story) }}</span>
               </span>
               <span class="title">{{ titleOf(story) }}</span>
-              <span class="intro">{{ introOf(story) }}</span>
+              <span class="intro" :title="introOf(story)">{{ introOf(story) }}</span>
               <span class="foot">
                 <span class="steps mono">{{
                   ui.tf('story.steps', { count: story.steps.length })
@@ -256,19 +256,19 @@ header h2 {
   pointer-events: none;
 }
 .plate-no {
-  font-size: 10px;
+  font-size: var(--fs-micro);
   letter-spacing: 0.2em;
   color: var(--ink-3);
 }
 .plate-title {
   font-family: var(--font-display);
-  font-size: 19px;
+  font-size: var(--fs-h3);
   line-height: 1.3;
   color: var(--ink-2);
   padding-right: 8px;
 }
 .plate-label {
-  font-size: 9px;
+  font-size: var(--fs-micro);
   letter-spacing: 0.28em;
   text-transform: uppercase;
   color: var(--ink-4);
@@ -285,7 +285,7 @@ header h2 {
   display: flex;
   align-items: center;
   gap: 12px;
-  font-size: 10.5px;
+  font-size: var(--fs-micro);
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--ink-4);
@@ -295,15 +295,19 @@ header h2 {
 }
 .title {
   font-family: var(--font-display);
-  font-size: 21px;
+  font-size: var(--fs-h2);
   line-height: 1.25;
   color: var(--ink);
 }
 .intro {
   max-width: 56ch;
-  font-size: 13.5px;
+  font-size: var(--fs-sm);
   line-height: 1.7;
   color: var(--ink-2);
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 5;
+  overflow: hidden;
 }
 .foot {
   margin-top: auto;
@@ -313,7 +317,7 @@ header h2 {
   padding-top: 8px;
 }
 .steps {
-  font-size: 10.5px;
+  font-size: var(--fs-micro);
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--ink-4);
@@ -348,14 +352,14 @@ header h2 {
     padding: 16px 20px;
   }
   .title {
-    font-size: 18px;
+    font-size: var(--fs-h3);
   }
   .intro {
-    font-size: 12.5px;
+    font-size: var(--fs-sm);
     line-height: 1.6;
   }
   .plate-title {
-    font-size: 15px;
+    font-size: var(--fs-body);
   }
 }
 

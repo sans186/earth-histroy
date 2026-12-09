@@ -10,9 +10,9 @@ export const MEDIEVAL_STORIES: Story[] = [
     id: 'byzantium',
     title: '拜占庭：千年君士坦丁堡',
     titleEn: 'Byzantium: A Thousand Years of Constantinople',
-    subtitle: '千年都城在围攻、分裂与复兴中守住罗马的遗产',
+    subtitle: '以君士坦丁堡为都的东罗马帝国延续一千余年，在希腊语、东正教与罗马法之间维系认同',
     subtitleEn:
-      'A thousand-year capital holds on to the Roman inheritance through sieges, division and recovery',
+      'With Constantinople as its capital the eastern Roman empire lasted more than a thousand years, holding together Greek language, Orthodox faith and Roman law',
     steps: [
       {
         year: 330,
@@ -40,7 +40,7 @@ export const MEDIEVAL_STORIES: Story[] = [
         caption:
           '540 年，贝利撒留率东罗马军队攻入拉文纳，东哥特国王维蒂吉斯被俘。查士丁尼以恢复西部行省为名发动哥特战争，此前已夺取北非。拉文纳的圣维塔莱教堂与镶嵌画多成于这一时期，记录帝国在意大利重建统治的努力。',
         captionEn:
-          'In 540 Belisarius entered Ravenna and the Ostrogothic king was taken prisoner. Justinian\'s Gothic War aimed to restore the western provinces, and the city\'s churches and mosaics record that campaign.',
+          "In 540 Belisarius entered Ravenna and the Ostrogothic king was taken prisoner. Justinian\'s Gothic War aimed to restore the western provinces, and the city\'s churches and mosaics record that campaign.",
         duration: 4300,
       },
       {
@@ -101,15 +101,75 @@ export const MEDIEVAL_STORIES: Story[] = [
         radiusKm: 200,
         duration: 4600,
       },
+      {
+        year: 1461,
+        lon: 39.72,
+        lat: 41.0,
+        height: 1000000,
+        title: '特拉比松',
+        titleEn: 'Trebizond',
+        route: 'land',
+        caption:
+          '1461 年，奥斯曼军队攻陷特拉比松，拜占庭最后的继承政权灭亡。皇室成员与学者流亡意大利与巴尔干，希腊语手稿的传播推动了西欧的人文研究。',
+        captionEn:
+          'In 1461 Ottoman forces took Trebizond and the last Byzantine successor state fell. Members of the imperial family and scholars fled to Italy and the Balkans, and the circulation of Greek manuscripts helped drive humanist study in the West.',
+        radiusKm: 240,
+        duration: 4400,
+      },
+      {
+        year: 1472,
+        lon: 37.62,
+        lat: 55.75,
+        height: 1000000,
+        title: '莫斯科',
+        titleEn: 'Moscow',
+        route: 'land',
+        caption:
+          '1472 年，莫斯科大公伊凡三世迎娶拜占庭末代公主索菲亚，自视为东正教世界的继承者。双头鹰徽记与「第三罗马」观念进入俄国宫廷，影响其后的帝国意识形态。',
+        captionEn:
+          'In 1472 Grand Prince Ivan III of Moscow married Sophia, niece of the last Byzantine emperor, and claimed the inheritance of the Orthodox world. The double-headed eagle and the idea of a Third Rome entered the Russian court and shaped later imperial ideology.',
+        radiusKm: 240,
+        duration: 4400,
+      },
+      {
+        year: 1821,
+        lon: 23.73,
+        lat: 37.98,
+        height: 1000000,
+        title: '雅典',
+        titleEn: 'Athens',
+        route: 'land',
+        caption:
+          '1821 年，希腊爆发反抗奥斯曼统治的独立战争，欧洲的希腊热与古典想象助长了支持。1829 年希腊独立，东正教与古希腊记忆被重新编织为民族国家的基础。',
+        captionEn:
+          'In 1821 Greece rose against Ottoman rule, encouraged by European philhellenism and classical nostalgia. Independence came in 1829, and Orthodox faith and ancient Greek memory were woven together as the foundations of the new nation-state.',
+        radiusKm: 240,
+        duration: 4400,
+      },
+      {
+        year: 1923,
+        lon: 6.63,
+        lat: 46.52,
+        height: 1000000,
+        title: '洛桑',
+        titleEn: 'Lausanne',
+        route: 'land',
+        caption:
+          '1923 年，《洛桑条约》签订，希腊与土耳其进行大规模人口交换，安纳托利亚的东正教徒与希腊的穆斯林被强制迁移。拜占庭留下的多宗教社会结构由此终结。',
+        captionEn:
+          'In 1923 the Treaty of Lausanne sealed a massive population exchange between Greece and Turkey, forcibly moving Anatolian Orthodox Christians and Greek Muslims. The multi-religious society that Byzantium had left behind came to an end.',
+        radiusKm: 240,
+        duration: 4400,
+      },
     ],
   },
   {
     id: 'viking-age',
     title: '维京时代',
     titleEn: 'The Viking Age',
-    subtitle: '长船从北欧峡湾驶向北大西洋，贸易、劫掠与定居重塑欧洲',
+    subtitle: '八到十一世纪，斯堪的纳维亚的航海者以长船袭击、贸易与定居，把北欧与欧洲各地连接起来',
     subtitleEn:
-      'Longships carry trade, raiding and settlement from the Nordic fjords across the North Atlantic',
+      'From the eighth to the eleventh century Scandinavian seafarers raided, traded and settled, linking the Nordic lands to the rest of Europe',
     steps: [
       {
         year: 793,
@@ -122,7 +182,7 @@ export const MEDIEVAL_STORIES: Story[] = [
         caption:
           '793 年，来自北欧的袭击者登上诺森布里亚沿岸的林迪斯法恩岛，劫掠修道院，杀死或掳走修士。此事在同时代的拉丁编年与阿尔昆的书信中被记为灾难。此后数十年，斯堪的纳维亚船队沿不列颠与法兰克海岸频繁活动。',
         captionEn:
-          'In 793 raiders from Scandinavia attacked the monastery on Lindisfarne off the Northumbrian coast, killing or carrying off monks. Latin chronicles and Alcuin\'s letters treated it as a disaster, and Scandinavian fleets returned to these coasts for decades.',
+          "In 793 raiders from Scandinavia attacked the monastery on Lindisfarne off the Northumbrian coast, killing or carrying off monks. Latin chronicles and Alcuin\'s letters treated it as a disaster, and Scandinavian fleets returned to these coasts for decades.",
         duration: 4300,
       },
       {
@@ -196,15 +256,75 @@ export const MEDIEVAL_STORIES: Story[] = [
           'Around 1000 Norse explorers built a camp at the northern tip of Newfoundland and stayed for a few years. Excavations revealed turf-walled houses and a smithy, the earliest known physical trace of Europeans reaching North America.',
         duration: 4600,
       },
+      {
+        year: 1016,
+        lon: -0.13,
+        lat: 51.51,
+        height: 1000000,
+        title: '伦敦',
+        titleEn: 'London',
+        route: 'land',
+        caption:
+          '1016 年，丹麦国王克努特征服英格兰，建立北海帝国，同时统治丹麦、英格兰与挪威。北海帝国维持约二十年，是维京扩张的政治顶点。',
+        captionEn:
+          'In 1016 Cnut of Denmark conquered England and built a North Sea empire ruling Denmark, England and Norway. It lasted about twenty years and marked the political height of Viking expansion.',
+        radiusKm: 240,
+        duration: 4400,
+      },
+      {
+        year: 1066,
+        lon: -0.92,
+        lat: 53.99,
+        height: 1000000,
+        title: '斯坦福桥',
+        titleEn: 'Stamford Bridge',
+        route: 'land',
+        caption:
+          '1066 年，挪威国王哈拉尔三世在斯坦福桥被英格兰国王哈罗德二世击败身亡，维京时代的大规模入侵就此结束。数周后诺曼底威廉在黑斯廷斯获胜，英格兰进入诺曼统治。',
+        captionEn:
+          'In 1066 King Harald Hardrada of Norway was defeated and killed at Stamford Bridge by Harold II of England, ending the age of large Viking invasions. Weeks later William of Normandy won at Hastings and England passed under Norman rule.',
+        radiusKm: 240,
+        duration: 4400,
+      },
+      {
+        year: 1262,
+        lon: -21.94,
+        lat: 64.15,
+        height: 1000000,
+        title: '雷克雅未克',
+        titleEn: 'Reykjavik',
+        route: 'land',
+        caption:
+          '1262 年，冰岛接受挪威国王的宗主权，结束自由邦时代。维京人的海上扩张至此转为定居与贸易，北大西洋的航线与聚落网络逐渐稳定。',
+        captionEn:
+          'In 1262 Iceland accepted the overlordship of the Norwegian king, ending its commonwealth era. Viking maritime expansion gave way to settlement and trade, and the North Atlantic routes and settlements became stable.',
+        radiusKm: 220,
+        duration: 4400,
+      },
+      {
+        year: 1397,
+        lon: 12.57,
+        lat: 55.68,
+        height: 1000000,
+        title: '卡尔马',
+        titleEn: 'Kalmar',
+        route: 'land',
+        caption:
+          '1397 年，丹麦、挪威与瑞典在卡尔马结成共主联盟，维京时代的北欧诸国由此形成政治联合。联盟延续百余年，直到 1523 年瑞典脱离。',
+        captionEn:
+          'In 1397 Denmark, Norway and Sweden formed a union under one crown at Kalmar, giving the Viking-age Nordic kingdoms a political union that lasted until Sweden broke away in 1523.',
+        radiusKm: 220,
+        duration: 4400,
+      },
     ],
   },
   {
     id: 'islamic-golden-age',
     title: '伊斯兰黄金时代',
     titleEn: 'The Islamic Golden Age',
-    subtitle: '巴格达的翻译运动连接希腊、波斯与印度，科学在伊斯兰世界繁荣',
+    subtitle: '八到十三世纪，巴格达、科尔多瓦与开罗的学者把希腊、波斯与印度的知识译成阿拉伯文并加以推进',
     subtitleEn:
-      'Translation in Baghdad links Greek, Persian and Indian learning, and the sciences flourish across the Islamic world',
+      'Between the eighth and thirteenth centuries scholars in Baghdad, Cordoba and Cairo translated and advanced Greek, Persian and Indian knowledge',
     steps: [
       {
         year: 700,
@@ -294,15 +414,75 @@ export const MEDIEVAL_STORIES: Story[] = [
         radiusKm: 200,
         duration: 4600,
       },
+      {
+        year: 1453,
+        lon: 28.98,
+        lat: 41.01,
+        height: 1000000,
+        title: '伊斯坦布尔',
+        titleEn: 'Istanbul',
+        route: 'land',
+        caption:
+          '1453 年，奥斯曼攻陷君士坦丁堡并迁都于此，伊斯兰世界的政治中心从巴格达、开罗转向伊斯坦布尔。苏丹庇护学者与工匠，波斯与拜占庭传统在宫廷交汇。',
+        captionEn:
+          'In 1453 the Ottomans took Constantinople and moved their capital there, shifting the political centre of the Islamic world from Baghdad and Cairo to Istanbul. Sultans patronised scholars and craftsmen, and Persian and Byzantine traditions met at court.',
+        radiusKm: 240,
+        duration: 4400,
+      },
+      {
+        year: 1492,
+        lon: -3.6,
+        lat: 37.18,
+        height: 1000000,
+        title: '格拉纳达',
+        titleEn: 'Granada',
+        route: 'land',
+        caption:
+          '1492 年，格拉纳达陷落，伊比利亚半岛最后一个穆斯林政权终结。大量阿拉伯语手稿与学者流散，欧洲的东方学与科学翻译运动由此转向新的阶段。',
+        captionEn:
+          'In 1492 Granada fell and the last Muslim state in Iberia disappeared. Arabic manuscripts and scholars dispersed, and European Orientalism and the translation of science entered a new phase.',
+        radiusKm: 220,
+        duration: 4400,
+      },
+      {
+        year: 1798,
+        lon: 31.24,
+        lat: 30.04,
+        height: 1000000,
+        title: '开罗',
+        titleEn: 'Cairo',
+        route: 'land',
+        caption:
+          '1798 年，拿破仑入侵埃及，随军学者带来印刷术与近代科学。这次冲击促使埃及与奥斯曼的知识精英开始改革，阿拉伯世界的现代思想由此萌发。',
+        captionEn:
+          'In 1798 Napoleon invaded Egypt with scholars who brought printing and modern science. The shock pushed Egyptian and Ottoman elites toward reform and gave rise to modern Arab thought.',
+        radiusKm: 220,
+        duration: 4400,
+      },
+      {
+        year: 1924,
+        lon: 28.98,
+        lat: 41.01,
+        height: 1000000,
+        title: '伊斯坦布尔',
+        titleEn: 'Istanbul',
+        route: 'land',
+        caption:
+          '1924 年，土耳其共和国废除哈里发制度，延续千年的伊斯兰政治象征终结。此后伊斯兰世界的权威转向民族国家与学者共同体，泛伊斯兰运动兴起。',
+        captionEn:
+          'In 1924 the Turkish republic abolished the caliphate, ending a political symbol of a thousand years. Authority in the Islamic world shifted to nation-states and scholarly communities, and pan-Islamic movements emerged.',
+        radiusKm: 220,
+        duration: 4400,
+      },
     ],
   },
   {
     id: 'black-death',
     title: '黑死病',
     titleEn: 'The Black Death',
-    subtitle: '一艘商船把鼠疫带入地中海，欧亚人口在数年间骤减',
+    subtitle: '1347 年前后，鼠疫沿黑海与地中海航线传入欧洲，四五年间夺走约三分之一人口',
     subtitleEn:
-      'A merchant ship carries plague into the Mediterranean, and Eurasian populations fall within a few years',
+      'Around 1347 plague reached Europe along Black Sea and Mediterranean shipping routes and killed about a third of the population within a few years',
     steps: [
       {
         year: 1346,
@@ -329,7 +509,7 @@ export const MEDIEVAL_STORIES: Story[] = [
         caption:
           '1347 年，疫病随黑海航线抵达君士坦丁堡，城市人口在数月内大量死亡。皇帝约翰六世与拜占庭史家留下了当时的记述。此后帝国的人口与赋税基础进一步削弱，首都长期未能恢复到旧有的规模。',
         captionEn:
-          'In 1347 plague reached Constantinople along the Black Sea routes and killed a large part of the population within months. John VI and Byzantine historians described the outbreak, and the empire\'s tax base shrank for years afterwards.',
+          "In 1347 plague reached Constantinople along the Black Sea routes and killed a large part of the population within months. John VI and Byzantine historians described the outbreak, and the empire\'s tax base shrank for years afterwards.",
         radiusKm: 200,
         duration: 4300,
       },
@@ -392,15 +572,75 @@ export const MEDIEVAL_STORIES: Story[] = [
         radiusKm: 200,
         duration: 4400,
       },
+      {
+        year: 1374,
+        lon: 12.33,
+        lat: 45.44,
+        height: 1000000,
+        title: '威尼斯',
+        titleEn: 'Venice',
+        route: 'land',
+        caption:
+          '1374 年，黑死病再度袭击威尼斯与地中海港口，此后疫情以数十年为周期反复暴发。城市建立检疫与隔离制度，公共卫生管理逐渐成为市政职责。',
+        captionEn:
+          'In 1374 plague struck Venice and Mediterranean ports again, and outbreaks recurred every few decades. Cities set up quarantine and isolation systems, and public health management gradually became a municipal responsibility.',
+        radiusKm: 220,
+        duration: 4400,
+      },
+      {
+        year: 1665,
+        lon: -0.13,
+        lat: 51.51,
+        height: 1000000,
+        title: '伦敦',
+        titleEn: 'London',
+        route: 'land',
+        caption:
+          '1665 年，伦敦大瘟疫造成约七万人死亡，城市封锁与隔离措施被大规模使用。疫情与次年的大火共同改变了伦敦的城市结构与卫生观念。',
+        captionEn:
+          'In 1665 the Great Plague of London killed some seventy thousand people, with lockdowns and isolation used on a large scale. Together with the fire of the next year it changed the city fabric and ideas of sanitation.',
+        radiusKm: 220,
+        duration: 4400,
+      },
+      {
+        year: 1894,
+        lon: 114.17,
+        lat: 22.32,
+        height: 1000000,
+        title: '香港',
+        titleEn: 'Hong Kong',
+        route: 'land',
+        caption:
+          '1894 年，耶尔森在香港分离出鼠疫杆菌，确认了腺鼠疫的病原与鼠蚤传播链。此后疫苗与灭鼠运动展开，鼠疫从不可解释的天灾变为可控的传染病。',
+        captionEn:
+          'In 1894 Alexandre Yersin isolated the plague bacillus in Hong Kong, identifying the pathogen and the rat-flea transmission chain. Vaccines and rat campaigns followed, turning plague from an inexplicable calamity into a controllable disease.',
+        radiusKm: 220,
+        duration: 4400,
+      },
+      {
+        year: 1994,
+        lon: 72.83,
+        lat: 21.17,
+        height: 1000000,
+        title: '苏拉特',
+        titleEn: 'Surat',
+        route: 'land',
+        caption:
+          '1994 年，印度苏拉特暴发肺鼠疫，引发全国恐慌与大规模撤离。这次事件暴露了现代城市公共卫生的脆弱，也促使印度加强疾病监测体系。',
+        captionEn:
+          'In 1994 an outbreak of pneumonic plague in Surat, India, caused nationwide panic and mass flight. The episode exposed the fragility of modern urban public health and pushed India to strengthen disease surveillance.',
+        radiusKm: 220,
+        duration: 4400,
+      },
     ],
   },
   {
     id: 'ottoman-rise',
     title: '奥斯曼崛起',
     titleEn: 'The Rise of the Ottomans',
-    subtitle: '从安纳托利亚边陲到维也纳城下，奥斯曼帝国横跨三洲',
+    subtitle: '从安纳托利亚的边疆公国到横跨三洲的帝国，奥斯曼在六百年间重塑了巴尔干与中东',
     subtitleEn:
-      'From a frontier in Anatolia to the walls of Vienna, an empire spanning three continents',
+      'From a frontier principality in Anatolia to an empire across three continents, the Ottomans reshaped the Balkans and the Middle East over six centuries',
     steps: [
       {
         year: 1326,
@@ -490,15 +730,75 @@ export const MEDIEVAL_STORIES: Story[] = [
         radiusKm: 200,
         duration: 4500,
       },
+      {
+        year: 1699,
+        lon: 19.93,
+        lat: 45.2,
+        height: 1000000,
+        title: '卡尔洛维茨',
+        titleEn: 'Karlowitz',
+        route: 'land',
+        caption:
+          '1699 年，《卡尔洛维茨条约》签订，奥斯曼首次大规模割让欧洲领土，匈牙利与特兰西瓦尼亚归哈布斯堡。此后帝国从进攻转为防御，欧洲列强开始讨论瓜分其领土。',
+        captionEn:
+          'In 1699 the Treaty of Karlowitz forced the Ottomans to cede Hungary and Transylvania to the Habsburgs, their first great territorial loss in Europe. The empire turned from attack to defence as European powers began to discuss dividing its lands.',
+        radiusKm: 240,
+        duration: 4400,
+      },
+      {
+        year: 1774,
+        lon: 27.1,
+        lat: 44.13,
+        height: 1000000,
+        title: '库楚克开纳吉',
+        titleEn: 'Kucuk Kaynarca',
+        route: 'land',
+        caption:
+          '1774 年，《库楚克开纳吉条约》结束俄土战争，俄国获得黑海出海口与对东正教徒的保护权。奥斯曼被迫承认军事与外交劣势，改革呼声随之高涨。',
+        captionEn:
+          'In 1774 the Treaty of Kucuk Kaynarca ended a Russo-Turkish war, giving Russia a Black Sea outlet and a claim to protect Orthodox Christians. The Ottomans acknowledged military and diplomatic weakness, and demands for reform grew louder.',
+        radiusKm: 240,
+        duration: 4400,
+      },
+      {
+        year: 1798,
+        lon: 31.24,
+        lat: 30.04,
+        height: 1000000,
+        title: '开罗',
+        titleEn: 'Cairo',
+        route: 'land',
+        caption:
+          '1798 年，拿破仑入侵埃及，奥斯曼失去对埃及的实际控制。穆罕默德·阿里随后崛起，建立近代化军队与工业，成为帝国最具自主性的行省。',
+        captionEn:
+          'In 1798 Napoleon invaded Egypt and the Ottomans lost effective control of the province. Muhammad Ali then rose to power, building a modern army and industry and making Egypt the most autonomous part of the empire.',
+        radiusKm: 240,
+        duration: 4400,
+      },
+      {
+        year: 1922,
+        lon: 32.85,
+        lat: 39.93,
+        height: 1000000,
+        title: '安卡拉',
+        titleEn: 'Ankara',
+        route: 'land',
+        caption:
+          '1922 年，土耳其大国民议会废除苏丹制，次年建立共和国。奥斯曼帝国六百年的统治终结，哈里发制度于 1924 年被废除，现代中东的国界与政体由此奠定。',
+        captionEn:
+          'In 1922 the Turkish Grand National Assembly abolished the sultanate and founded a republic the next year. Six centuries of Ottoman rule ended, the caliphate was abolished in 1924, and the borders and regimes of the modern Middle East took shape.',
+        radiusKm: 240,
+        duration: 4400,
+      },
     ],
   },
   {
     id: 'indian-ocean',
     title: '印度洋贸易',
     titleEn: 'Indian Ocean Trade',
-    subtitle: '季风把东非、阿拉伯、印度与东南亚的港口连成一张贸易网',
+    subtitle: '季风把东非、阿拉伯、印度与东南亚的港口连成贸易圈，香料、棉布与白银在海上往来千年',
     subtitleEn:
-      'Monsoon winds link the ports of East Africa, Arabia, India and Southeast Asia into one trading network',
+      'Monsoon winds linked the ports of East Africa, Arabia, India and Southeast Asia in a trading world of spices, cotton and silver for a thousand years',
     steps: [
       {
         year: 100,
@@ -587,6 +887,66 @@ export const MEDIEVAL_STORIES: Story[] = [
           'Around 1500 Guangzhou remained a major port of the South China Sea, with a Ming office regulating tribute missions and merchant shipping. Spices and timber from Southeast Asia and cloth from the Indian Ocean entered the Pearl River estuary, until Portuguese ships arrived in the 1510s and changed the pattern of trade.',
         radiusKm: 200,
         duration: 4600,
+      },
+      {
+        year: 1511,
+        lon: 102.25,
+        lat: 2.19,
+        height: 1000000,
+        title: '马六甲',
+        titleEn: 'Malacca',
+        route: 'sea',
+        caption:
+          '1511 年，葡萄牙人攻占马六甲，试图垄断香料贸易。马六甲苏丹国衰落，港口网络重组，亚齐、柔佛与爪哇的商港兴起，印度洋贸易进入欧洲势力介入的新阶段。',
+        captionEn:
+          'In 1511 the Portuguese captured Malacca and tried to monopolise the spice trade. The sultanate declined and the port network reordered as Aceh, Johor and Javanese ports rose, opening a new phase of European intervention in Indian Ocean trade.',
+        radiusKm: 240,
+        duration: 4400,
+      },
+      {
+        year: 1602,
+        lon: 4.9,
+        lat: 52.37,
+        height: 1000000,
+        title: '阿姆斯特丹',
+        titleEn: 'Amsterdam',
+        route: 'land',
+        caption:
+          '1602 年，荷兰东印度公司成立，获得垄断东方贸易的特许状与军事权力。公司以巴达维亚为基地，控制香料群岛与好望角航线，成为最早的跨国股份公司之一。',
+        captionEn:
+          'In 1602 the Dutch East India Company received a charter granting monopoly of Eastern trade and military powers. Based at Batavia, it controlled the spice islands and the Cape route and became one of the first multinational joint-stock companies.',
+        radiusKm: 240,
+        duration: 4400,
+      },
+      {
+        year: 1869,
+        lon: 32.55,
+        lat: 29.97,
+        height: 1000000,
+        title: '苏伊士',
+        titleEn: 'Suez',
+        route: 'land',
+        caption:
+          '1869 年，苏伊士运河通航，从欧洲到印度洋的航程大幅缩短。蒸汽船与运河使印度洋贸易重组，英国取得运河控制权，殖民体系进一步巩固。',
+        captionEn:
+          'In 1869 the Suez Canal opened and cut the voyage from Europe to the Indian Ocean. Steamships and the canal reorganised Indian Ocean trade, Britain secured control of the waterway, and colonial systems tightened.',
+        radiusKm: 220,
+        duration: 4400,
+      },
+      {
+        year: 1956,
+        lon: 32.55,
+        lat: 29.97,
+        height: 1000000,
+        title: '苏伊士运河国有化',
+        titleEn: 'Suez Nationalised',
+        route: 'land',
+        caption:
+          '1956 年，埃及宣布将苏伊士运河收归国有，英法以武力干预失败。运河控制权回到沿岸国家手中，成为后殖民时代海洋主权与航运秩序的象征。',
+        captionEn:
+          'In 1956 Egypt nationalised the Suez Canal and Anglo-French military intervention failed. Control of the waterway returned to a littoral state and became a symbol of post-colonial maritime sovereignty and shipping order.',
+        radiusKm: 220,
+        duration: 4400,
       },
     ],
   },
