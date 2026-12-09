@@ -36,6 +36,7 @@ import ErrorNotice from './components/ErrorNotice.vue';
 import GlobeStage from './components/GlobeStage.vue';
 import MapStage from './components/MapStage.vue';
 import MobileNotice from './components/MobileNotice.vue';
+import OnboardingTour from './components/OnboardingTour.vue';
 import PersonCard from './components/PersonCard.vue';
 import PersonTrajectory from './components/PersonTrajectory.vue';
 import PolityCard from './components/PolityCard.vue';
@@ -81,6 +82,8 @@ const trailOpen = ref(false);
 const settingsOpen = ref(false);
 /** The site-wide search palette, opened from the header. */
 const searchOpen = ref(false);
+/** The first-run tour; it owns its marker and its own replay entry point. */
+const tour = ref<InstanceType<typeof OnboardingTour> | null>(null);
 
 /**
  * Narrow touch screens get a notice instead of the atlas.
@@ -99,6 +102,12 @@ function onMobileQueryChange(event: MediaQueryListEvent) {
 function openAboutFromSettings() {
   settingsOpen.value = false;
   aboutOpen.value = true;
+}
+
+/** Replay the tour: the drawer closes so the highlighted controls are visible. */
+function reopenTour() {
+  settingsOpen.value = false;
+  void tour.value?.reopen();
 }
 /** Year and camera to put back when the story closes. */
 let storyReturn: {
@@ -1186,7 +1195,7 @@ onBeforeUnmount(() => {
       </button>
     </main>
 
-    <TimeScale v-if="!presentation && !storyOpen" />
+    <TimeScale v-if="!presentation && !storyOpen" data-tour="timeline" />
 
     <AboutPage v-if="aboutOpen" @close="aboutOpen = false" />
 
@@ -1196,8 +1205,11 @@ onBeforeUnmount(() => {
       :open="settingsOpen"
       :certainty-counts="data.certaintyCounts.value"
       @open-about="openAboutFromSettings"
+      @reopen-tour="reopenTour"
       @close="settingsOpen = false"
     />
+
+    <OnboardingTour ref="tour" />
 
     <StoryPicker
       v-if="storyPickerOpen"

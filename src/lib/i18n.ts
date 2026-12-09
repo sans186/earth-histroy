@@ -526,6 +526,29 @@ const MESSAGES = {
     'trail.stage.late': '晚年',
     'trail.stage.single': '生平',
 
+    // ── First-run tour ────────────────────────────────────────────────────
+    'onboarding.title': '功能引导',
+    'onboarding.skip': '跳过',
+    'onboarding.next': '下一步',
+    'onboarding.prev': '上一步',
+    'onboarding.done': '开始探索',
+    'onboarding.step': '第 {n} 步 / 共 {total} 步',
+    'onboarding.timeline.title': '时间轴',
+    'onboarding.timeline.hint':
+      '拖动时间轴上的年份，或滚动缩放年代范围；左右方向键也能逐年微调。',
+    'onboarding.layers.title': '图层与场景',
+    'onboarding.layers.hint':
+      '在设置里切换 3D 地球与 2D 地图、底图样式，以及事件、政区、战争等图层。',
+    'onboarding.search.title': '全站搜索',
+    'onboarding.search.hint': '搜索事件、人物、战争与政区，按回车直接打开结果。',
+    'onboarding.compare.title': '人物与生命线',
+    'onboarding.compare.hint':
+      '打开人物索引，选中一位即可查看档案；进入生平足迹后，还能把多人的生命线放在一起对比。',
+    'onboarding.story.title': '故事',
+    'onboarding.story.hint':
+      '从顶栏选择一条故事路线，播放后会沿时间轴自动推进，可随时暂停或关闭。',
+    'onboarding.reopen': '重新查看引导',
+
     // ── Provenance ────────────────────────────────────────────────────────
     'prov.ai': 'AI 生成',
     'prov.unverified': '未核验',
@@ -1084,6 +1107,29 @@ const MESSAGES = {
     'trail.stage.middle': 'Middle',
     'trail.stage.late': 'Late',
     'trail.stage.single': 'Life',
+
+    // ── First-run tour ────────────────────────────────────────────────────
+    'onboarding.title': 'Guided tour',
+    'onboarding.skip': 'Skip',
+    'onboarding.next': 'Next',
+    'onboarding.prev': 'Back',
+    'onboarding.done': 'Start exploring',
+    'onboarding.step': 'Step {n} of {total}',
+    'onboarding.timeline.title': 'Timeline',
+    'onboarding.timeline.hint':
+      'Drag the timeline to change the year, or scroll to zoom the span; the arrow keys also nudge one year at a time.',
+    'onboarding.layers.title': 'Layers and scene',
+    'onboarding.layers.hint':
+      'In settings, switch between the 3D globe and the 2D map, change the basemap, and toggle events, polities and wars.',
+    'onboarding.search.title': 'Search',
+    'onboarding.search.hint': 'Find events, people, wars and polities; press Enter to open a result.',
+    'onboarding.compare.title': 'People and lifelines',
+    'onboarding.compare.hint':
+      'Open the people index and pick a figure to read their profile; inside the life trail you can compare several lifelines together.',
+    'onboarding.story.title': 'Stories',
+    'onboarding.story.hint':
+      'Pick a story route from the header; playback advances along the timeline and can be paused or closed at any time.',
+    'onboarding.reopen': 'Show the tour again',
 
     // ── Provenance ────────────────────────────────────────────────────────
     'prov.ai': 'AI-generated',

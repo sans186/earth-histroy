@@ -30,7 +30,7 @@ defineProps<{
   certaintyCounts: Record<CertaintyLevel, number>;
 }>();
 
-const emit = defineEmits<{ close: []; openAbout: [] }>();
+const emit = defineEmits<{ close: []; openAbout: []; reopenTour: [] }>();
 
 const ui = useUiStore();
 const layers = useLayersStore();
@@ -267,6 +267,11 @@ function catLabel(key: CategoryKey) {
               </div>
             </div>
             <p class="note">{{ ui.t('settings.languageHint') }}</p>
+
+            <button class="reopen" type="button" @click="emit('reopenTour')">
+              <span class="reopen-main">{{ ui.t('onboarding.reopen') }}</span>
+              <span class="arrow" aria-hidden="true">›</span>
+            </button>
           </section>
 
           <!-- 数据概况（只读） -->
@@ -643,6 +648,27 @@ h3.diag-head {
 }
 .about:hover .about-main,
 .about:hover .arrow {
+  color: var(--ink);
+}
+
+/* Replay the first-run tour from the interface group. */
+.reopen {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  width: 100%;
+  margin-top: 16px;
+  padding: 11px 0 2px;
+  border-top: 1px solid var(--rule-2);
+  text-align: left;
+}
+.reopen-main {
+  font-size: var(--fs-sm);
+  color: var(--ink-2);
+  letter-spacing: 0.04em;
+}
+.reopen:hover .reopen-main,
+.reopen:hover .arrow {
   color: var(--ink);
 }
 

@@ -46,7 +46,7 @@ function openTab(next: Tab) {
       <button :class="{ on: tab === 'wars' }" @click="openTab('wars')">
         {{ ui.t('war.title') }}
       </button>
-      <button :class="{ on: tab === 'people' }" @click="openTab('people')">
+      <button :class="{ on: tab === 'people' }" data-tour="people" @click="openTab('people')">
         {{ ui.t('panel.people') }}
       </button>
       <button

@@ -35,7 +35,7 @@ const eraText = computed(() => (ui.locale === 'zh' ? timeline.era.name : timelin
       >
         {{ ui.t(v.key) }}
       </button>
-      <button class="story" @click="emit('openStory')">{{ ui.t('nav.story') }}</button>
+      <button class="story" data-tour="story" @click="emit('openStory')">{{ ui.t('nav.story') }}</button>
     </nav>
 
     <!-- Renderer switch: only meaningful while exploring, since the comparison
@@ -55,6 +55,7 @@ const eraText = computed(() => (ui.locale === 'zh' ? timeline.era.name : timelin
       <span class="rule" />
       <button
         class="ghost"
+        data-tour="search"
         data-search-trigger
         :title="ui.t('search.open')"
         :aria-label="ui.t('search.open')"
@@ -67,6 +68,7 @@ const eraText = computed(() => (ui.locale === 'zh' ? timeline.era.name : timelin
       </button>
       <button
         class="ghost"
+        data-tour="layers"
         :title="ui.t('settings.open')"
         :aria-label="ui.t('settings.open')"
         @click="emit('openSettings')"
