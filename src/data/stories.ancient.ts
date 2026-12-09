@@ -859,9 +859,9 @@ export const ANCIENT_STORIES: Story[] = [
         titleEn: 'Lhasa',
         route: 'land',
         caption:
-          '641 年，唐朝宗室女文成公主入藏，与吐蕃赞普松赞干布成婚，随行工匠与佛经进入逻些。传说她主持修建小昭寺，大昭寺亦在此时奠基，供奉自长安与尼泊尔迎来的佛像。唐蕃之间由此建立官方往来，驿道与使节往返于长安与拉萨之间。',
+          '约 641 年，唐朝宗室女文成公主入藏，与吐蕃赞普松赞干布成婚，随行工匠与佛经进入逻些。传说她主持修建小昭寺，大昭寺亦在此时奠基，供奉自长安与尼泊尔迎来的佛像。唐蕃之间由此建立官方往来，驿道与使节往返于长安与拉萨之间。',
         captionEn:
-          'In 641 Princess Wencheng of Tang married Songtsen Gampo and brought craftsmen and Buddhist texts to Lhasa. Tradition credits her with founding a temple, and official missions began to travel between the Tang court and the Tibetan capital.',
+          'Around 641 Princess Wencheng of Tang married Songtsen Gampo and brought craftsmen and Buddhist texts to Lhasa. Tradition credits her with founding a temple, and official missions began to travel between the Tang court and the Tibetan capital.',
         radiusKm: 200,
         duration: 4600,
       },
@@ -874,9 +874,9 @@ export const ANCIENT_STORIES: Story[] = [
         titleEn: 'Chang\'an',
         route: 'land',
         caption:
-          '645 年，玄奘自印度归国，携回佛经数百部，抵达长安，受到唐太宗接见。他先后在弘福寺与大慈恩寺主持译场，译出《瑜伽师地论》等经论，并口述《大唐西域记》。长安汇集各地僧人，成为东亚佛典翻译与传播的中心。',
+          '约 645 年，玄奘自印度归国，携回佛经数百部，抵达长安，受到唐太宗接见。他先后在弘福寺与大慈恩寺主持译场，译出《瑜伽师地论》等经论，并口述《大唐西域记》。长安汇集各地僧人，成为东亚佛典翻译与传播的中心。',
         captionEn:
-          "In 645 Xuanzang returned to Chang\'an with hundreds of Buddhist texts and was received by Emperor Taizong. He directed translation teams at Hongfu and Daci\'en temples and dictated a record of his travels, making the city a centre of Buddhist scholarship in East Asia.",
+          "Around 645 Xuanzang returned to Chang\'an with hundreds of Buddhist texts and was received by Emperor Taizong. He directed translation teams at Hongfu and Daci\'en temples and dictated a record of his travels, making the city a centre of Buddhist scholarship in East Asia.",
         radiusKm: 220,
         duration: 4700,
       },

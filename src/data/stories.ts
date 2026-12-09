@@ -81,9 +81,9 @@ export const STORIES: Story[] = [
         titleEn: 'Khotan',
         route: 'land',
         caption:
-          '73 年，班超经营西域，于阗归附汉朝，塔里木盆地南道的商队由此通行。于阗位于昆仑山北麓，玉龙喀什河出产美玉，僧人自印度携经卷东来，在此建寺译经。绿洲依靠雪山融水灌溉，商队以驼马换取丝帛与玉石，南道与北道在疏勒会合。',
+          '约公元 73 年，班超经营西域，于阗归附汉朝，塔里木盆地南道的商队由此通行。于阗位于昆仑山北麓，玉龙喀什河出产美玉，僧人自印度携经卷东来，在此建寺译经。绿洲依靠雪山融水灌溉，商队以驼马换取丝帛与玉石，南道与北道在疏勒会合。',
         captionEn:
-          'In 73 CE Ban Chao brought Khotan under Han influence and the southern Tarim route reopened. The oasis, watered by mountain meltwater, traded jade for silk while monks from India founded monasteries and translated sutras.',
+          'Around 73 CE Ban Chao brought Khotan under Han influence and the southern Tarim route reopened. The oasis, watered by mountain meltwater, traded jade for silk while monks from India founded monasteries and translated sutras.',
         radiusKm: 220,
         duration: 4400,
       },
@@ -1429,9 +1429,9 @@ export const STORIES: Story[] = [
         titleEn: 'Florence',
         route: 'land',
         caption:
-          '1401 年，佛罗伦萨为圣乔瓦尼洗礼堂的青铜门举办设计竞赛，吉贝尔蒂与布鲁内莱斯基等艺术家同场应征。吉贝尔蒂胜出，此后花数十年完成浮雕。竞赛把公共工程变成展示技艺的舞台，年轻的艺术家在竞争中脱颖而出，被视为文艺复兴艺术的开端。',
+          '约 1401 年，佛罗伦萨为圣乔瓦尼洗礼堂的青铜门举办设计竞赛，吉贝尔蒂与布鲁内莱斯基等艺术家同场应征。吉贝尔蒂胜出，此后花数十年完成浮雕。竞赛把公共工程变成展示技艺的舞台，年轻的艺术家在竞争中脱颖而出，被视为文艺复兴艺术的开端。',
         captionEn:
-          'In 1401 Florence held a competition for the bronze doors of the Baptistery, drawing Ghiberti and Brunelleschi among others. Ghiberti won and worked on the panels for decades; turning a public commission into a showcase of skill, the contest is often taken as the start of Renaissance art.',
+          'Around 1401 Florence held a competition for the bronze doors of the Baptistery, drawing Ghiberti and Brunelleschi among others. Ghiberti won and worked on the panels for decades; turning a public commission into a showcase of skill, the contest is often taken as the start of Renaissance art.',
         radiusKm: 150,
         duration: 4400,
       },
