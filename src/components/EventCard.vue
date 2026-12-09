@@ -7,7 +7,7 @@ import { wikiSearchUrl } from '@/lib/wiki';
 import { findEventById } from '@/services/data';
 import { usePeopleStore } from '@/stores/people';
 import { useUiStore } from '@/stores/ui';
-import type { TimelineEvent } from '@/types';
+import type { RawSource, TimelineEvent } from '@/types';
 
 const props = defineProps<{
   event: TimelineEvent;
@@ -68,6 +68,92 @@ const hasCoords = computed(() => props.event.lon !== null && props.event.lat !==
  * search rather than a citation — the UI says so.
  */
 const wikiUrl = computed(() => (props.event.title ? wikiSearchUrl(props.event.title) : ''));
+
+/*
+ * Source rows are citations and the corpus carries no links: all 39,288 source
+ * records ship only `name` / `type` / `contemporary`, and `url` appears zero
+ * times, including in the upstream Chronograph data. A click therefore cannot
+ * open the work itself — it opens a Wikipedia search for it. That is one hop
+ * short of a citation, but the alternative is an unclickable string, and the
+ * title/aria-label say plainly that the click leaves the page for a search.
+ *
+ * `RawSource.url` is already declared, so a source that later carries one is
+ * linked directly and the search becomes its fallback.
+ */
+
+/** Names that stand in for "no source recorded" and must never become a link. */
+const SOURCE_PLACEHOLDER =
+  /^(?:[—–\-?？]+|未注明(?:来源)?|未标注|未标明|未详|不详|待考|待查|不明|无|unknown|unspecified|none|null|n\/?a\.?)$/i;
+
+/**
+ * Turn a citation into the query a reader would otherwise type. Book-title
+ * brackets and wrapper quotes are punctuation; the parenthesised provenance
+ * the corpus glues onto a title ("（2021年）", "（牛津大学）", "（多篇）") is
+ * noise for a search index; and a trailing date after a comma ("，2021年")
+ * is provenance too. The cleaned name is what gets searched, but the raw name
+ * is kept when cleaning leaves nothing usable — a bad query beats no link.
+ */
+function sourceQuery(raw: string): string {
+  const cleaned = raw
+    .replace(/[《》〈〉「」『』]/g, '')
+    .replace(/[（(][^（）()]*[）)]/g, ' ')
+    .replace(/[,，、;；]\s*\d{3,4}\s*年?(?:\s*[-–—~至]\s*\d{3,4}\s*年?)?\s*$/, '')
+    .replace(/^[\s"'“”‘’·]+|[\s"'“”‘’·]+$/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+  return cleaned || raw.replace(/[《》〈〉]/g, '').trim();
+}
+
+/** Only absolute web URLs are followed; anything else falls back to search. */
+function sourceUrl(raw: string | undefined): string {
+  const candidate = (raw ?? '').trim();
+  if (!candidate) return '';
+  try {
+    const url = new URL(candidate);
+    return url.protocol === 'http:' || url.protocol === 'https:' ? url.href : '';
+  } catch {
+    return '';
+  }
+}
+
+interface SourceLink {
+  label: string;
+  href: string;
+  /** True when the recorded source has its own URL and is opened directly. */
+  direct: boolean;
+  type?: string;
+  contemporary?: boolean;
+}
+
+const sourceLinks = computed<SourceLink[]>(() =>
+  props.event.sources.map((source: RawSource) => {
+    const label = (source.name ?? '').trim();
+    const query = sourceQuery(label);
+    const placeholder =
+      !label || !query || SOURCE_PLACEHOLDER.test(label) || SOURCE_PLACEHOLDER.test(query);
+    const direct = placeholder ? '' : sourceUrl(source.url);
+    return {
+      label: label || '—',
+      href: placeholder ? '' : direct || wikiSearchUrl(query),
+      direct: Boolean(direct),
+      type: source.type,
+      contemporary: source.contemporary,
+    };
+  }),
+);
+
+/**
+ * Where a click goes. For a search link the wording is the existing
+ * "search Wikipedia" string plus the work's name and the destination host, so
+ * the tooltip cannot be mistaken for the source text itself: it names a search
+ * on another site, not a full text. A direct link shows its exact URL, because
+ * that is the most honest thing a tooltip can say about it.
+ */
+function linkHint(link: SourceLink): string {
+  if (link.direct) return link.href;
+  const host = new URL(link.href).host;
+  return `${ui.t('card.wikiSearch')} · ${link.label} · ${host}`;
+}
 
 const coordText = computed(() => {
   if (!hasCoords.value) return ui.t('card.noCoord');
@@ -192,14 +278,23 @@ function openRef(ref: EventRef) {
       </div>
     </section>
 
-    <section class="sources">
+    <section v-if="props.event.sources.length" class="sources">
       <h5 class="cap">{{ ui.t('card.sources') }}</h5>
       <p class="lin-hint">{{ ui.t('card.sources.hint') }}</p>
-      <ol v-if="props.event.sources.length">
-        <li v-for="(s, i) in props.event.sources" :key="i">
+      <ol>
+        <li v-for="(s, i) in sourceLinks" :key="i">
           <span class="n mono">{{ i + 1 }}</span>
           <span class="s-body">
-            <span class="nm">{{ s.name || '—' }}</span>
+            <a
+              v-if="s.href"
+              class="nm linked"
+              :href="s.href"
+              target="_blank"
+              rel="noopener noreferrer"
+              :title="linkHint(s)"
+              :aria-label="linkHint(s)"
+            >{{ s.label }}</a>
+            <span v-else class="nm">{{ s.label }}</span>
             <span class="ty">
               <b :class="sourceTypeLabel(s.type, ui.locale).tier">
                 {{ sourceTypeLabel(s.type, ui.locale).label }}
@@ -209,7 +304,6 @@ function openRef(ref: EventRef) {
           </span>
         </li>
       </ol>
-      <p v-else class="none">{{ ui.t('card.noSources') }}</p>
     </section>
 
     <section v-if="crossRefs.length" class="xref">
@@ -320,7 +414,7 @@ header .left {
   min-width: 0;
 }
 header h3 {
-  font-size: 19.5px;
+  font-size: var(--fs-h3);
   line-height: 1.32;
 }
 .close {
@@ -345,12 +439,12 @@ header h3 {
   display: flex;
   align-items: center;
   gap: 6px;
-  font-size: 13.5px;
+  font-size: var(--fs-sm);
   color: var(--ink-2);
 }
 .kv em {
   font-style: normal;
-  font-size: 11.5px;
+  font-size: var(--fs-label);
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--ink-4);
@@ -375,7 +469,7 @@ header h3 {
   height: 17px;
   display: grid;
   place-items: center;
-  font-size: 11.5px;
+  font-size: var(--fs-label);
   border: 1px solid var(--rule-3);
   color: var(--ink-2);
 }
@@ -394,7 +488,7 @@ header h3 {
   background: var(--rust-soft);
 }
 .cert .txt {
-  font-size: 13px;
+  font-size: var(--fs-sm);
   line-height: 1.6;
   color: var(--ink-2);
 }
@@ -422,7 +516,7 @@ section p {
 }
 .more {
   margin-top: 6px;
-  font-size: 12.5px;
+  font-size: var(--fs-sm);
   color: var(--rust);
   letter-spacing: 0.08em;
 }
@@ -433,7 +527,7 @@ section p {
   gap: 5px;
 }
 .tags .tag {
-  font-size: 12.5px;
+  font-size: var(--fs-sm);
   color: var(--ink-2);
   border: 1px solid var(--rule-2);
   padding: 2px 7px;
@@ -453,7 +547,7 @@ section p {
 }
 .hint {
   font-style: normal;
-  font-size: 11px;
+  font-size: var(--fs-label);
   letter-spacing: 0.06em;
   text-transform: none;
   color: var(--ink-4);
@@ -474,7 +568,7 @@ ol li {
   gap: 8px;
 }
 ol .n {
-  font-size: 11.5px;
+  font-size: var(--fs-label);
   color: var(--rust);
   padding-top: 2px;
 }
@@ -485,14 +579,32 @@ ol .n {
   min-width: 0;
 }
 .nm {
-  font-size: 13.5px;
+  font-size: var(--fs-sm);
   line-height: 1.5;
   color: var(--ink-2);
+}
+/*
+ * A linked source is a search for the work, not the work itself, so it wears
+ * the interface's link colour and a rule under the text — visible enough to
+ * invite a click, quiet enough not to read as a citation of the original.
+ */
+.nm.linked {
+  align-self: flex-start;
+  color: var(--indigo);
+  text-decoration: underline;
+  text-decoration-color: var(--rule-2);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+.nm.linked:hover,
+.nm.linked:focus-visible {
+  color: var(--ink);
+  text-decoration-color: var(--rule-3);
 }
 .ty {
   display: flex;
   gap: 8px;
-  font-size: 11.5px;
+  font-size: var(--fs-label);
   letter-spacing: 0.08em;
   color: var(--ink-4);
 }
@@ -508,10 +620,6 @@ ol .n {
 .ty b.later {
   color: var(--ink-4);
 }
-.none {
-  font-size: 13px;
-  color: var(--ink-4);
-}
 
 .links {
   display: flex;
@@ -523,7 +631,7 @@ ol .n {
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 13px;
+  font-size: var(--fs-sm);
   color: var(--indigo);
   border-bottom: 1px dotted var(--rule-2);
   padding-bottom: 1px;
@@ -535,7 +643,7 @@ ol .n {
   cursor: default;
 }
 .links button .mono {
-  font-size: 11.5px;
+  font-size: var(--fs-label);
   color: var(--ink-4);
 }
 
@@ -557,12 +665,12 @@ ol .n {
   border-left: 2px solid var(--rule-2);
 }
 .relations .rel {
-  font-size: 11px;
+  font-size: var(--fs-label);
   letter-spacing: 0.1em;
   color: var(--rust);
 }
 .relations .to {
-  font-size: 13px;
+  font-size: var(--fs-sm);
   color: var(--indigo);
   border-bottom: 1px dotted var(--rule-2);
   padding-bottom: 1px;
@@ -570,13 +678,13 @@ ol .n {
 }
 .relations .note {
   flex: 1 0 100%;
-  font-size: 12px;
+  font-size: var(--fs-label);
   line-height: 1.6;
   color: var(--ink-3);
 }
 
 .lin-hint {
-  font-size: 12px;
+  font-size: var(--fs-label);
   line-height: 1.65;
   color: var(--ink-4);
   margin-bottom: 8px;
@@ -584,7 +692,7 @@ ol .n {
 
 .disclaimer {
   padding: 9px 16px;
-  font-size: 12px;
+  font-size: var(--fs-label);
   line-height: 1.7;
   color: var(--ink-4);
   border-bottom: 1px solid var(--rule);
@@ -609,7 +717,7 @@ footer .ghost {
   text-align: center;
   text-decoration: none;
   border: 1px solid var(--rule-2);
-  font-size: 13px;
+  font-size: var(--fs-sm);
   color: var(--ink-2);
 }
 footer .ghost:hover {
