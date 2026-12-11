@@ -717,7 +717,6 @@ export class Map2D {
     this.cancelStoryRoute();
 
     const coords = this.sampleStoryRoute2d(from, to);
-    const mid = coords[Math.floor(coords.length / 2)];
     const isLand = mode === 'land';
     const color = isLand ? '#c0392b' : '#2e86c1';
 
@@ -746,44 +745,50 @@ export class Map2D {
         return;
       }
 
-      void this.flyTo(mid[0], mid[1], 3)
-        .then(() => {
-          if (done) return;
+      const bounds: [[number, number], [number, number]] = [
+        [Math.min(from.lon, to.lon), Math.min(from.lat, to.lat)],
+        [Math.max(from.lon, to.lon), Math.max(from.lat, to.lat)],
+      ];
+      // Frame the leg itself instead of a fixed mid zoom of 3: at that zoom a
+      // 16 km city hop pulled back to a whole-continent view and both endpoints
+      // were lost. fitBounds keeps the framing proportional to the distance.
+      this.fitTrail(bounds, { top: 90, bottom: 260, left: 90, right: 90 });
+      window.setTimeout(() => {
+        if (done) return;
 
-          const source = map.getSource('story-route') as maplibregl.GeoJSONSource | undefined;
-          const t0 = performance.now();
-          const frame = (now: number) => {
-            if (done) return;
-            const t = Math.min(1, (now - t0) / durationMs);
-            const target = Math.max(2, Math.ceil(easeInOutCubic(t) * coords.length));
-            if (target !== count) {
-              count = target;
-              try {
-                source?.setData({
-                  type: 'FeatureCollection',
-                  features: [
-                    {
-                      type: 'Feature',
-                      geometry: { type: 'LineString', coordinates: coords.slice(0, count) },
-                      properties: {},
-                    },
-                  ],
-                });
-              } catch {
-                settle();
-                return;
-              }
-            }
-            if (t < 1) {
-              rafId = requestAnimationFrame(frame);
+        const source = map.getSource('story-route') as maplibregl.GeoJSONSource | undefined;
+        const t0 = performance.now();
+        const frame = (now: number) => {
+          if (done) return;
+          const t = Math.min(1, (now - t0) / durationMs);
+          const target = Math.max(2, Math.ceil(easeInOutCubic(t) * coords.length));
+          if (target !== count) {
+            count = target;
+            try {
+              source?.setData({
+                type: 'FeatureCollection',
+                features: [
+                  {
+                    type: 'Feature',
+                    geometry: { type: 'LineString', coordinates: coords.slice(0, count) },
+                    properties: {},
+                  },
+                ],
+              });
+            } catch {
+              settle();
               return;
             }
-            // Leg drawn: fly to the destination, then tear the line down.
-            void this.flyTo(to.lon, to.lat, 6).then(() => settle());
-          };
-          rafId = requestAnimationFrame(frame);
-        })
-        .catch(() => settle());
+          }
+          if (t < 1) {
+            rafId = requestAnimationFrame(frame);
+            return;
+          }
+          // Leg drawn: fly to the destination, then tear the line down.
+          void this.flyTo(to.lon, to.lat, 6).then(() => settle());
+        };
+        rafId = requestAnimationFrame(frame);
+      }, 720);
     });
   }
 
