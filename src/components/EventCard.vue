@@ -296,10 +296,10 @@ function openRef(ref: EventRef) {
             >{{ s.label }}</a>
             <span v-else class="nm">{{ s.label }}</span>
             <span class="ty">
-              <b :class="sourceTypeLabel(s.type, ui.locale).tier">
+              <span :class="sourceTypeLabel(s.type, ui.locale).tier">
                 {{ sourceTypeLabel(s.type, ui.locale).label }}
-              </b>
-              <b v-if="s.contemporary" class="primary">{{ ui.t('card.contemporary') }}</b>
+              </span>
+              <template v-if="s.contemporary">（{{ ui.t('card.contemporary') }}）</template>
             </span>
           </span>
         </li>
@@ -603,21 +603,18 @@ ol .n {
 }
 .ty {
   display: flex;
-  gap: 8px;
+  gap: 4px;
   font-size: var(--fs-label);
-  letter-spacing: 0.08em;
+  letter-spacing: 0.04em;
   color: var(--ink-4);
 }
-.ty b {
-  font-weight: 500;
-}
-.ty b.primary {
+.ty span.primary {
   color: var(--rust);
 }
-.ty b.secondary {
+.ty span.secondary {
   color: var(--indigo);
 }
-.ty b.later {
+.ty span.later {
   color: var(--ink-4);
 }
 

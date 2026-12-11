@@ -278,8 +278,6 @@ class GlobeEngine {
   private grid: Cesium.ImageryLayer | null = null;
   private base: 'standard' | 'satellite' = 'standard';
   private eventIndex: TimelineEvent[] = [];
-  /** True between camera `moveStart` and `moveEnd`, i.e. during a drag or zoom. */
-  private interacting = false;
   /** True while the primary pointer button is down on the canvas. */
   private dragging = false;
   /**
@@ -430,7 +428,6 @@ class GlobeEngine {
   private beginInteraction() {
     const viewer = this.viewer;
     if (!viewer) return;
-    this.interacting = true;
     if (viewer.resolutionScale !== INTERACTIVE_SCALE) {
       viewer.resolutionScale = INTERACTIVE_SCALE;
     }
@@ -446,7 +443,6 @@ class GlobeEngine {
   private endInteraction() {
     const viewer = this.viewer;
     if (!viewer) return;
-    this.interacting = false;
     if (viewer.resolutionScale !== 1) viewer.resolutionScale = 1;
     /*
      * The drag cleared the hover at `moveStart` and left the pointer where it
